@@ -981,128 +981,446 @@
       box-shadow: 0 0 10px #4f8bf9;
     }
 
-    /* Workflow Plan Section - 100% Transparent */
-    section.workflow-section {
+    /* Projects Section - Highly Transparent Glassmorphism */
+    section.projects-section {
       max-width: 1440px;
-      margin: 100px auto 140px;
-      padding: 40px 48px;
+      margin: 80px auto 140px;
+      padding: 60px 48px;
+      position: relative;
       background: transparent;
-      border: none;
-      position: relative;
     }
 
-    .workflow-header {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 60px;
-      align-items: flex-start;
-      margin-bottom: 60px;
+    .projects-header {
+      max-width: 860px;
+      margin-bottom: 56px;
+      text-align: left;
     }
 
-    .workflow-title {
-      font-size: clamp(34px, 4vw, 50px);
+    .projects-title {
+      font-size: clamp(32px, 3.8vw, 48px);
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1.5px;
+      line-height: 1.18;
+      letter-spacing: -1.2px;
       color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+      margin-top: 16px;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
     }
 
-    .workflow-title em {
-      font-style: italic;
-      font-family: Georgia, serif, 'Plus Jakarta Sans';
-      font-weight: 400;
-      color: #b4c6ff;
+    .projects-subtitle {
+      font-size: clamp(16px, 1.4vw, 18px);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 720px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
-    .workflow-desc {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text-muted);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Workflow Timeline with Staggered Pills & Guidelines */
-    .workflow-timeline {
-      position: relative;
-      width: 100%;
-      min-height: 380px;
+    /* 3-Column Featured Grid */
+    .featured-projects-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 30px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 36px;
     }
 
-    .timeline-col {
-      border-right: 1px dashed rgba(255, 255, 255, 0.12);
-      position: relative;
-      padding: 20px 16px;
+    @media (max-width: 1024px) {
+      .featured-projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section.projects-section {
+        padding: 40px 24px;
+        margin: 40px auto 80px;
+      }
+      .featured-projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Highly Transparent Glassmorphism Card (Face fully visible behind) */
+    .project-card {
+      background: rgba(16, 16, 22, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 34px 30px;
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      justify-content: space-between;
+      min-height: 390px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
     }
 
-    .timeline-col:last-child {
-      border-right: none;
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
     }
 
-    .timeline-pill {
+    .project-card:hover {
+      transform: translateY(-8px);
+      background: rgba(24, 24, 32, 0.35);
+      border-color: rgba(255, 87, 34, 0.4);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 87, 34, 0.2);
+    }
+
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .project-category-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(255, 87, 34, 0.1);
+      border: 1px solid rgba(255, 87, 34, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .project-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover .project-icon-box {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.45);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.3);
+    }
+
+    .project-card-body {
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .project-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover .project-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .btn-see-more {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 8px 8px 8px 16px;
-      color: #ffffff;
+      gap: 8px;
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-      width: max-content;
-      max-width: 100%;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s ease;
+      margin-top: auto;
     }
 
-    .timeline-pill:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-
-    .pill-icon {
+    .btn-see-more .see-more-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
-      color: rgba(255, 255, 255, 0.7);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 87, 34, 0.12);
+      border: 1px solid rgba(255, 87, 34, 0.25);
+      color: var(--accent);
+      transition: all 0.25s ease;
     }
 
-    .pill-tag {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11px;
-      font-weight: 600;
+    .project-card:hover .btn-see-more {
       color: #ffffff;
-      white-space: nowrap;
+      transform: translateX(4px);
     }
 
-    .workflow-footer-note {
-      margin-top: 36px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--text-dim);
+    .project-card:hover .btn-see-more .see-more-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 87, 34, 0.5);
+    }
+
+    /* Bottom-Right "See All Projects ->" Link */
+    .projects-footer-row {
       display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .btn-all-projects {
+      display: inline-flex;
       align-items: center;
       gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 10px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .blue-sq {
-      color: #4f8bf9;
-      font-size: 10px;
+    .btn-all-projects .btn-arrow-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 10px rgba(255, 87, 34, 0.4);
+    }
+
+    .btn-all-projects:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 87, 34, 0.45);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 87, 34, 0.2);
+    }
+
+    .btn-all-projects:hover .btn-arrow-circle {
+      transform: translateX(3px);
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.7);
+    }
+
+    /* Project Detail Modal */
+    .project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-modal.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .modal-window {
+      position: relative;
+      background: rgba(18, 18, 24, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 44px 40px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 87, 34, 0.14);
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-modal.is-active .modal-window {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: -0.8px;
+      margin-bottom: 24px;
+      padding-right: 40px;
+    }
+
+    .modal-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-section-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .modal-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 14px;
+    }
+
+    .modal-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-features-list li {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-features-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+
+    .modal-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 5px 14px;
     }
 
     /* Color Palette Section - 100% Transparent */
@@ -1597,16 +1915,6 @@
         gap: 36px;
       }
 
-      .workflow-header {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .workflow-timeline {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
-
       .palette-showcase {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -1934,79 +2242,124 @@
         </div>
       </div>
     </section>
-    <section class="workflow-section" id="workflow">
-      <div class="section-badge">
-        <span class="badge-dot"></span>
-        WORKFLOW PLAN
-      </div>
-      <div class="workflow-header">
-        <h2 class="workflow-title">A focused <em>two-week</em> design sprint from idea to visual concept.</h2>
-        <p class="workflow-desc">This concept was developed as a focused two-week design sprint — from product positioning and visual research to landing page structure, interface mockups and final Behance presentation. The process combined AI-assisted exploration with hands-on art direction, layout design and visual refinement.</p>
-      </div>
-
-      <div class="workflow-timeline">
-        <!-- Col 1 (Days 1-3) -->
-        <div class="timeline-col">
-          <div class="timeline-pill">
-            <span class="pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </span>
-            Research & reference
-            <span class="pill-tag">1 day</span>
-          </div>
-          <div class="timeline-pill" style="margin-top: 24px;">
-            <span class="pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
-            </span>
-            Product positioning
-            <span class="pill-tag">1 day</span>
-          </div>
+    <!-- Projects Section (Replacing Workflow Plan) -->
+    <section class="projects-section" id="projects">
+      <div class="projects-header">
+        <div class="section-badge">
+          <span class="badge-dot"></span>
+          PROJECTS
         </div>
-
-        <!-- Col 2 (Days 4-6) -->
-        <div class="timeline-col">
-          <div class="timeline-pill" style="margin-top: 60px;">
-            <span class="pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-            </span>
-            Landing page structure
-            <span class="pill-tag">1 day</span>
-          </div>
-        </div>
-
-        <!-- Col 3 (Days 7-10) -->
-        <div class="timeline-col">
-          <div class="timeline-pill" style="margin-top: 100px;">
-            <span class="pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 12 5 5L22 4"/><path d="m13 16 5 5 4-4"/></svg>
-            </span>
-            Visual direction
-            <span class="pill-tag">2 days</span>
-          </div>
-          <div class="timeline-pill" style="margin-top: 20px;">
-            <span class="pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-            </span>
-            AI concept exploration
-            <span class="pill-tag">2 days</span>
-          </div>
-        </div>
-
-        <!-- Col 4 (Days 11-14) -->
-        <div class="timeline-col">
-          <div class="timeline-pill" style="margin-top: 170px;">
-            <span class="pill-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/></svg>
-            </span>
-            UI design
-            <span class="pill-tag">2 days</span>
-          </div>
-        </div>
+        <h2 class="projects-title">Turning Ideas Into Real-World Solutions.</h2>
+        <p class="projects-subtitle">A curated selection of intelligent systems, full-stack architectures, and AI automations engineered for scalable real-world performance.</p>
       </div>
 
-      <div class="workflow-footer-note">
-        <span class="blue-sq">■</span>
-        A structured two-week workflow helped turn an AI SaaS idea into a polished landing page concept with a clear narrative, premium visual language and detailed interface presentation.
+      <!-- 3 Featured Projects on Main Page -->
+      <div class="featured-projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card" onclick="openProjectModal('omniflow')">
+          <div>
+            <div class="project-card-top">
+              <span class="project-category-badge">AI Automation</span>
+              <div class="project-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-name">OmniFlow AI — Autonomous Enterprise Workflow Engine</h3>
+              <p class="project-desc">An autonomous agentic workflow orchestrator that coordinates multi-step business logic, document parsing, and real-time CRM updates with zero manual intervention.</p>
+            </div>
+          </div>
+          <div>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">FastAPI</span>
+              <span class="project-tag">LangChain</span>
+              <span class="project-tag">Celery</span>
+              <span class="project-tag">Redis</span>
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openProjectModal('omniflow')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" onclick="openProjectModal('datapulse')">
+          <div>
+            <div class="project-card-top">
+              <span class="project-category-badge">Business Intelligence</span>
+              <div class="project-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-name">DataPulse BI — Intelligent Business Analytics Suite</h3>
+              <p class="project-desc">A high-throughput telemetry and business analytics platform offering interactive real-time dashboards, cohort retention analysis, and predictive financial modeling.</p>
+            </div>
+          </div>
+          <div>
+            <div class="project-tags">
+              <span class="project-tag">React</span>
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">PostgreSQL</span>
+              <span class="project-tag">PowerBI</span>
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openProjectModal('datapulse')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" onclick="openProjectModal('nexusops')">
+          <div>
+            <div class="project-card-top">
+              <span class="project-category-badge">Agile & BA Systems</span>
+              <div class="project-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-name">NexusOps — Agile Process & Requirements Platform</h3>
+              <p class="project-desc">An agile sprint governance platform bridging business requirements (BRD/FRD) directly with automated user story generation, traceability matrices, and Jira workflows.</p>
+            </div>
+          </div>
+          <div>
+            <div class="project-tags">
+              <span class="project-tag">Next.js</span>
+              <span class="project-tag">GraphQL</span>
+              <span class="project-tag">Prisma</span>
+              <span class="project-tag">Docker</span>
+              <span class="project-tag">AWS</span>
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openProjectModal('nexusops')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right "See All Projects ->" Link -->
+      <div class="projects-footer-row">
+        <a href="projects.html" class="btn-all-projects">
+          <span>See All Projects</span>
+          <span class="btn-arrow-circle">→</span>
+        </a>
       </div>
     </section>
 
@@ -2531,6 +2884,120 @@
 
       storyItems.forEach(item => observer.observe(item));
     })();
+
+    // Project Details Data & Modal Logic
+    const PROJECTS_DATA = {
+      omniflow: {
+        id: "omniflow",
+        category: "AI Automation",
+        title: "OmniFlow AI — Autonomous Enterprise Workflow Engine",
+        summary: "An autonomous agentic workflow orchestrator that coordinates multi-step business logic, document parsing, and real-time CRM updates with zero manual intervention.",
+        tags: ["Python", "FastAPI", "LangChain", "Celery", "Redis", "Docker"],
+        problem: "Enterprise operations teams waste hundreds of hours manually processing unstructured invoices, parsing vendor contracts, extracting key financial terms, and manually re-entering records across disparate CRM systems, leading to high error rates and multi-day turnaround delays.",
+        solution: "Engineered an asynchronous, event-driven agentic pipeline that automatically ingests heterogeneous documents, applies semantic taxonomy classification, routes prompts through specialized LLM reasoning chains with deterministic validation gates, and synchronizes finalized records into enterprise databases with human-in-the-loop review.",
+        features: [
+          "Asynchronous document ingestion queue handling up to 150 documents per minute with automated failure retries",
+          "Dynamic prompt routing and deterministic validation gates ensuring 0% hallucinated numerical outputs",
+          "Automated schema extraction for contracts, invoices, and purchase orders into validated JSON payloads",
+          "Complete audit trail logging and webhook event dispatching for enterprise compliance and reporting"
+        ],
+        implementation: "Constructed with Python and FastAPI running asynchronous worker tasks via Celery and Redis message brokers. Document text is extracted using high-precision OCR and parsed through LangChain structured output chains. Containerized using Docker and deployed with health-check monitoring."
+      },
+      datapulse: {
+        id: "datapulse",
+        category: "Business Intelligence",
+        title: "DataPulse BI — Intelligent Business Analytics Suite",
+        summary: "A high-throughput telemetry and business analytics platform offering interactive real-time dashboards, cohort retention analysis, and predictive financial modeling.",
+        tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "PowerBI", "TailwindCSS"],
+        problem: "Executive decision-makers lacked unified visibility across marketing acquisition spend, customer conversion funnels, and retention metrics, relying instead on fragmented weekly spreadsheets that delayed strategic intervention by days or weeks.",
+        solution: "Developed a consolidated business intelligence platform that ingests real-time telemetry events across payment gateways and user interaction streams, aggregates rolling cohort metrics in OLAP materialized views, and embeds interactive PowerBI visualizations with low-latency client caching.",
+        features: [
+          "Sub-second interactive query performance across millions of historical telemetry rows using pre-computed materialized aggregations",
+          "Automated customer cohort retention mapping and predictive churn risk scoring",
+          "Role-based access control (RBAC) enabling department-level data segregation and audit governance",
+          "Automated scheduled executive email digests and Slack webhook anomaly alerts"
+        ],
+        implementation: "Engineered with React, TypeScript, and modern canvas data visualization charts on the frontend. Backend services built with Node.js and PostgreSQL, utilizing Redis caching layers. PowerBI REST API tokens are generated dynamically for secure, tenant-isolated dashboard embeds."
+      },
+      nexusops: {
+        id: "nexusops",
+        category: "Agile & BA Systems",
+        title: "NexusOps — Agile Process & Requirements Platform",
+        summary: "An agile sprint governance platform bridging business requirements (BRD/FRD) directly with automated user story generation, traceability matrices, and Jira workflows.",
+        tags: ["Next.js", "GraphQL", "Prisma", "PostgreSQL", "Docker", "AWS"],
+        problem: "Disconnects between high-level Business Requirements Documents (BRDs) and technical engineering user stories created recurring scope creep, unverified acceptance criteria changes, and missed delivery targets.",
+        solution: "Constructed a centralized agile governance system that translates BRD/FRD specifications into structured user stories, maintains a live Requirements Traceability Matrix (RTM), and syncs acceptance criteria bidirectionally with Jira Software and GitHub pull requests.",
+        features: [
+          "Interactive Requirements Traceability Matrix (RTM) featuring live visual dependency graphs",
+          "Automated acceptance criteria generator enforcing standardized Gherkin syntax",
+          "Bidirectional real-time synchronization with Jira Software boards and GitHub release webhooks",
+          "Sprint delivery risk forecasting based on historical team velocity and dependency bottlenecks"
+        ],
+        implementation: "Architected on Next.js App Router and Prisma ORM with PostgreSQL. GraphQL APIs support real-time collaborative editing. Containerized with Docker and deployed on AWS with automated CI/CD pipelines."
+      }
+    };
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS_DATA[projectId];
+      if (!p) return;
+
+      const modalContent = document.getElementById('modal-content');
+      if (!modalContent) return;
+
+      modalContent.innerHTML = `
+        <div class="modal-category">${p.category}</div>
+        <h2 class="modal-title">${p.title}</h2>
+        
+        <div class="modal-section-title">Problem Statement</div>
+        <p class="modal-text">${p.problem}</p>
+        
+        <div class="modal-section-title">Proposed Solution</div>
+        <p class="modal-text">${p.solution}</p>
+        
+        <div class="modal-section-title">Key Features</div>
+        <ul class="modal-features-list">
+          ${p.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+        
+        <div class="modal-section-title">Technologies Used</div>
+        <div class="modal-tags">
+          ${p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+        </div>
+        
+        <div class="modal-section-title">Implementation & Technical Details</div>
+        <p class="modal-text">${p.implementation}</p>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      if (modal) {
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (modal) {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
   </script>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeProjectModal()"></div>
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close project details">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
 </body>
 </html>

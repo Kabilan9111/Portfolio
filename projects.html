@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects — Kabilan G | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff5722;
+      --accent-gradient: linear-gradient(135deg, #ff6b3d 0%, #ff4500 100%);
+      --bg: #000000;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.65);
+      --text-dim: rgba(255, 255, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Cinematic ambient backdrop lighting */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -150px;
+      right: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 87, 34, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -100px;
+      left: 5%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 87, 34, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 48px 100px;
+    }
+
+    /* Site Header Navigation */
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 48px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-back-portfolio {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 8px 18px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-back-portfolio:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateX(-3px);
+    }
+
+    /* Page Header */
+    .projects-page-header {
+      max-width: 860px;
+      margin-bottom: 48px;
+      text-align: left;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 0 16px rgba(255, 87, 34, 0.4);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .page-title {
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .page-title .accent-text {
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(255, 87, 34, 0.4);
+    }
+
+    .page-subtitle {
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.4);
+    }
+
+    /* All Projects Grid */
+    .all-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 1100px) {
+      .all-projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-wrapper {
+        padding: 24px 20px 80px;
+      }
+      .all-projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Transparent Glassmorphism Card */
+    .project-card {
+      background: rgba(16, 16, 22, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 380px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      background: rgba(24, 24, 32, 0.45);
+      border-color: rgba(255, 87, 34, 0.4);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 87, 34, 0.2);
+    }
+
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .project-category-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(255, 87, 34, 0.1);
+      border: 1px solid rgba(255, 87, 34, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .project-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover .project-icon-box {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.45);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.3);
+    }
+
+    .project-card-body {
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .project-name {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover .project-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .btn-see-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s ease;
+      margin-top: auto;
+    }
+
+    .btn-see-more .see-more-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 87, 34, 0.12);
+      border: 1px solid rgba(255, 87, 34, 0.25);
+      color: var(--accent);
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover .btn-see-more {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .project-card:hover .btn-see-more .see-more-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 87, 34, 0.5);
+    }
+
+    /* Modal Styling */
+    .project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-modal.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .modal-window {
+      position: relative;
+      background: rgba(18, 18, 24, 0.95);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 44px 40px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 87, 34, 0.14);
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-modal.is-active .modal-window {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: -0.8px;
+      margin-bottom: 24px;
+      padding-right: 40px;
+    }
+
+    .modal-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-section-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .modal-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 14px;
+    }
+
+    .modal-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-features-list li {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-features-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+
+    .modal-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <div class="page-wrapper">
+    <header class="site-header">
+      <a href="index.html" class="logo">Folioblox</a>
+      <a href="index.html#projects" class="btn-back-portfolio">
+        <span>← Back to Portfolio</span>
+      </a>
+    </header>
+
+    <div class="projects-page-header">
+      <div class="section-badge">
+        <span class="badge-dot"></span>
+        ALL PROJECTS
+      </div>
+      <h1 class="page-title">Technical Projects & <span class="accent-text">Intelligent Systems.</span></h1>
+      <p class="page-subtitle">A comprehensive engineering catalog spanning autonomous AI workflows, full-stack web platforms, telemetry business intelligence, and agile governance architectures.</p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-tabs">
+      <button class="filter-btn is-active" data-filter="all">All Projects (6)</button>
+      <button class="filter-btn" data-filter="ai">AI & Automation</button>
+      <button class="filter-btn" data-filter="fullstack">Full-Stack & Systems</button>
+      <button class="filter-btn" data-filter="analytics">Business Intelligence & BA</button>
+    </div>
+
+    <!-- Responsive Grid of All Projects -->
+    <div class="all-projects-grid" id="projects-grid">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeProjectModal()"></div>
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close project details">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS_CATALOG = [
+      {
+        id: "omniflow",
+        categoryType: "ai",
+        category: "AI Automation",
+        title: "OmniFlow AI — Autonomous Enterprise Workflow Engine",
+        summary: "An autonomous agentic workflow orchestrator that coordinates multi-step business logic, document parsing, and real-time CRM updates with zero manual intervention.",
+        tags: ["Python", "FastAPI", "LangChain", "Celery", "Redis", "Docker"],
+        problem: "Enterprise operations teams waste hundreds of hours manually processing unstructured invoices, parsing vendor contracts, extracting key financial terms, and manually re-entering records across disparate CRM systems, leading to high error rates and multi-day turnaround delays.",
+        solution: "Engineered an asynchronous, event-driven agentic pipeline that automatically ingests heterogeneous documents, applies semantic taxonomy classification, routes prompts through specialized LLM reasoning chains with deterministic validation gates, and synchronizes finalized records into enterprise databases with human-in-the-loop review.",
+        features: [
+          "Asynchronous document ingestion queue handling up to 150 documents per minute with automated failure retries",
+          "Dynamic prompt routing and deterministic validation gates ensuring 0% hallucinated numerical outputs",
+          "Automated schema extraction for contracts, invoices, and purchase orders into validated JSON payloads",
+          "Complete audit trail logging and webhook event dispatching for enterprise compliance and reporting"
+        ],
+        implementation: "Constructed with Python and FastAPI running asynchronous worker tasks via Celery and Redis message brokers. Document text is extracted using high-precision OCR and parsed through LangChain structured output chains. Containerized using Docker and deployed with health-check monitoring."
+      },
+      {
+        id: "datapulse",
+        categoryType: "analytics",
+        category: "Business Intelligence",
+        title: "DataPulse BI — Intelligent Business Analytics Suite",
+        summary: "A high-throughput telemetry and business analytics platform offering interactive real-time dashboards, cohort retention analysis, and predictive financial modeling.",
+        tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "PowerBI", "TailwindCSS"],
+        problem: "Executive decision-makers lacked unified visibility across marketing acquisition spend, customer conversion funnels, and retention metrics, relying instead on fragmented weekly spreadsheets that delayed strategic intervention by days or weeks.",
+        solution: "Developed a consolidated business intelligence platform that ingests real-time telemetry events across payment gateways and user interaction streams, aggregates rolling cohort metrics in OLAP materialized views, and embeds interactive PowerBI visualizations with low-latency client caching.",
+        features: [
+          "Sub-second interactive query performance across millions of historical telemetry rows using pre-computed materialized aggregations",
+          "Automated customer cohort retention mapping and predictive churn risk scoring",
+          "Role-based access control (RBAC) enabling department-level data segregation and audit governance",
+          "Automated scheduled executive email digests and Slack webhook anomaly alerts"
+        ],
+        implementation: "Engineered with React, TypeScript, and modern canvas data visualization charts on the frontend. Backend services built with Node.js and PostgreSQL, utilizing Redis caching layers. PowerBI REST API tokens are generated dynamically for secure, tenant-isolated dashboard embeds."
+      },
+      {
+        id: "nexusops",
+        categoryType: "analytics",
+        category: "Agile & BA Systems",
+        title: "NexusOps — Agile Process & Requirements Platform",
+        summary: "An agile sprint governance platform bridging business requirements (BRD/FRD) directly with automated user story generation, traceability matrices, and Jira workflows.",
+        tags: ["Next.js", "GraphQL", "Prisma", "PostgreSQL", "Docker", "AWS"],
+        problem: "Disconnects between high-level Business Requirements Documents (BRDs) and technical engineering user stories created recurring scope creep, unverified acceptance criteria changes, and missed delivery targets.",
+        solution: "Constructed a centralized agile governance system that translates BRD/FRD specifications into structured user stories, maintains a live Requirements Traceability Matrix (RTM), and syncs acceptance criteria bidirectionally with Jira Software and GitHub pull requests.",
+        features: [
+          "Interactive Requirements Traceability Matrix (RTM) featuring live visual dependency graphs",
+          "Automated acceptance criteria generator enforcing standardized Gherkin syntax",
+          "Bidirectional real-time synchronization with Jira Software boards and GitHub release webhooks",
+          "Sprint delivery risk forecasting based on historical team velocity and dependency bottlenecks"
+        ],
+        implementation: "Architected on Next.js App Router and Prisma ORM with PostgreSQL. GraphQL APIs support real-time collaborative editing. Containerized with Docker and deployed on AWS with automated CI/CD pipelines."
+      },
+      {
+        id: "visionaudit",
+        categoryType: "ai",
+        category: "AI & Computer Vision",
+        title: "VisionAudit — AI Visual Inspection & Defect Detector",
+        summary: "Edge-deployable computer vision system that classifies assembly line defects in real time with 99.2% accuracy.",
+        tags: ["Python", "PyTorch", "OpenCV", "Flask", "WebSockets"],
+        problem: "Manual visual quality inspection on high-speed hardware manufacturing lines resulted in inconsistent defect detection, operator fatigue, and costly post-shipment customer returns.",
+        solution: "Trained a convolutional neural network (CNN) fine-tuned with synthetic anomaly generation to identify micro-scratches, dimensional misalignments, and soldering flaws at 45 frames per second on industrial cameras.",
+        features: [
+          "Sub-25ms inference latency per frame using TensorRT optimization",
+          "Zero-downtime defect threshold recalibration through web control dashboard",
+          "Automated rejection arm trigger via hardware GPIO signal over WebSockets",
+          "Defect heatmaps and historical trend analytics for line supervisors"
+        ],
+        implementation: "Model developed in PyTorch, quantized with ONNX Runtime and TensorRT. Camera feeds stream over RTSP and are processed via OpenCV threads. Real-time alert notifications broadcast across WebSocket connections to a Flask telemetry dashboard."
+      },
+      {
+        id: "autosync",
+        categoryType: "fullstack",
+        category: "Cloud Integration & Systems",
+        title: "AutoSync CRM — Multi-Platform Data Synchronizer",
+        summary: "Distributed event-driven service synchronizing contact interactions and sales pipelines across HubSpot, Salesforce, and internal databases.",
+        tags: ["Go", "gRPC", "Kafka", "MongoDB", "AWS Lambda"],
+        problem: "Enterprise sales representatives experienced conflicting customer statuses and duplicate leads across legacy Salesforce and modern HubSpot instances, causing embarrassing customer touchpoint collisions.",
+        solution: "Designed a fault-tolerant streaming bridge that consumes change data capture (CDC) events, applies deterministic conflict resolution rules, and propagates normalized record updates across both platforms within 3 seconds.",
+        features: [
+          "Distributed deduplication with Bloom filters and fuzzy entity matching",
+          "Exponential backoff retry queues with dead-letter queue (DLQ) inspection",
+          "High-throughput Go concurrency processing 10,000 events per second",
+          "SOC-2 compliant end-to-end AES-256 payload encryption"
+        ],
+        implementation: "Core synchronization workers written in Go utilizing goroutines and gRPC channels. Apache Kafka manages topic partitions, and MongoDB provides flexible audit state persistence. AWS Lambda handles webhook ingestion buffers."
+      },
+      {
+        id: "smartcontractor",
+        categoryType: "fullstack",
+        category: "Web3 & Secure Systems",
+        title: "SmartContractor — Decentralized Milestone & Escrow Manager",
+        summary: "Trustless milestone-based escrow contracts securing freelance and contractor payments with multi-sig dispute resolution.",
+        tags: ["Solidity", "Ethereum", "Ethers.js", "React", "Node.js"],
+        problem: "Cross-border software contracts frequently suffer from payment defaults, high intermediary wire fees, and protracted milestone disputes with zero transparent recourse.",
+        solution: "Engineered gas-optimized Solidity smart contracts where clients lock funds into milestone escrows, released automatically upon cryptographic deliverable approval or mediated by 2-of-3 multi-signature arbiters.",
+        features: [
+          "Gas-optimized escrow contracts audited against reentrancy and integer overflows",
+          "Time-locked automatic refund triggers for abandoned milestones",
+          "Web3 wallet onboarding with MetaMask, WalletConnect, and Coinbase Wallet",
+          "IPFS integration for immutable storage of deliverable proof hashes"
+        ],
+        implementation: "Contracts authored in Solidity 0.8.20 and deployed using Hardhat with comprehensive fuzzing test suites. Web client built with React and Ethers.js, integrating Web3Modal and decentralized metadata indexing."
+      }
+    ];
+
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'all' 
+        ? PROJECTS_CATALOG 
+        : PROJECTS_CATALOG.filter(p => p.categoryType === filter);
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="project-card" onclick="openProjectModal('${p.id}')">
+          <div>
+            <div class="project-card-top">
+              <span class="project-category-badge">${p.category}</span>
+              <div class="project-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-name">${p.title}</h3>
+              <p class="project-desc">${p.summary}</p>
+            </div>
+          </div>
+          <div>
+            <div class="project-tags">
+              ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openProjectModal('${p.id}')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS_CATALOG.find(item => item.id === projectId);
+      if (!p) return;
+
+      const modalContent = document.getElementById('modal-content');
+      if (!modalContent) return;
+
+      modalContent.innerHTML = `
+        <div class="modal-category">${p.category}</div>
+        <h2 class="modal-title">${p.title}</h2>
+        
+        <div class="modal-section-title">Problem Statement</div>
+        <p class="modal-text">${p.problem}</p>
+        
+        <div class="modal-section-title">Proposed Solution</div>
+        <p class="modal-text">${p.solution}</p>
+        
+        <div class="modal-section-title">Key Features</div>
+        <ul class="modal-features-list">
+          ${p.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+        
+        <div class="modal-section-title">Technologies Used</div>
+        <div class="modal-tags">
+          ${p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+        </div>
+        
+        <div class="modal-section-title">Implementation & Technical Details</div>
+        <p class="modal-text">${p.implementation}</p>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      if (modal) {
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Update URL hash for refresh resilience
+      if (window.history.pushState) {
+        window.history.pushState(null, '', '#' + projectId);
+      }
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (modal) {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      if (window.history.pushState) {
+        window.history.pushState(null, '', window.location.pathname);
+      }
+    }
+
+    // Filter Buttons logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderProjects(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Initial render
+    renderProjects('all');
+
+    // Handle deep linking via hash or query param (e.g. ?id=omniflow or #omniflow)
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryId = urlParams.get('id');
+      const hashId = window.location.hash ? window.location.hash.substring(1) : null;
+      const targetId = queryId || hashId;
+      if (targetId) {
+        openProjectModal(targetId);
+      }
+    });
+  </script>
+</body>
+</html>
