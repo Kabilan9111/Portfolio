@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folioblox — Creative Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff5722;
+      --accent-gradient: linear-gradient(135deg, #ff6b3d 0%, #ff4500 100%);
+      --bg: #000000;
+      --card-bg: rgba(18, 18, 18, 0.78);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.65);
+      --text-dim: rgba(255, 255, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      scroll-behavior: auto;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555555;
+    }
+
+    /* Fixed Canvas Video Animation Background */
+    canvas#scroll-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Page Content wrapper sitting on top of canvas */
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      pointer-events: auto;
+    }
+
+    /* Header & Navigation */
+    header.site-header {
+      width: 100%;
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    nav.nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+    }
+
+    nav.nav-links a:hover,
+    nav.nav-links a.active {
+      opacity: 1;
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      color: #0d0d0d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 6px 6px 18px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-contact:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-contact .arrow-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Hero Section */
+    section.hero-section {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 48px 60px;
+    }
+
+    .hero-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      margin-bottom: auto;
+      gap: 40px;
+      padding: 40px 0;
+    }
+
+    .hero-left {
+      max-width: 580px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 500;
+      color: #f0f0f0;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(52px, 7vw, 92px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -2px;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-right {
+      max-width: 320px;
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .hero-quote-title {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-quote-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Hero Services List (Left & Right flanking to keep face 100% clear) */
+    .hero-services {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      padding-top: 40px;
+      gap: 32px;
+    }
+
+    .services-left,
+    .services-right {
+      display: flex;
+      gap: 56px;
+    }
+
+    .service-item .service-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .service-item .service-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.4;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Trusted Brands Ribbon - 100% Transparent */
+    .brands-section {
+      max-width: 1440px;
+      margin: 40px auto 80px;
+      padding: 0 48px;
+    }
+
+    .brands-card {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 40px;
+      padding: 24px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brands-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .brands-list {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .brand-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Section: Behind the Designs - 100% Transparent */
+    section.portfolio-section {
+      max-width: 1440px;
+      margin: 60px auto 140px;
+      padding: 64px 48px 72px;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+      border-radius: 40px;
+    }
+
+    .portfolio-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .section-title {
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .portfolio-header-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .portfolio-lead {
+      font-size: 19px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+
+    .portfolio-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-subtext {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.4;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-orange-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 6px 6px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(255, 87, 34, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-orange-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 87, 34, 0.5);
+    }
+
+    .btn-orange-pill .circle-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* 3 Portfolio Showcase Cards Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #141414;
+      border: 1px solid var(--card-border);
+      position: relative;
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .portfolio-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Contact / Scale Section - 100% Transparent, No background visual */
+    section.contact-section {
+      max-width: 1440px;
+      margin: 80px auto 140px;
+      padding: 40px 48px;
+      background: transparent;
+      border: none;
+      position: relative;
+    }
+
+    .contact-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 60px;
+    }
+
+    .contact-big-title {
+      font-size: clamp(52px, 7.5vw, 96px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .contact-sub-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .lets-talk-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px 20px;
+      max-width: 260px;
+      margin-top: 8px;
+    }
+
+    .badge-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .badge-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .contact-big-title-right {
+      font-size: clamp(48px, 6.5vw, 84px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Minimal Underline Form */
+    .contact-form {
+      width: 100%;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 56px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .form-input {
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 0 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.3s ease;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .form-input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 15px;
+    }
+
+    .form-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .form-select {
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 30px 14px 0;
+      width: 100%;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.3s ease;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .form-select option {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .form-select:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+    }
+
+    .form-submit-wrap {
+      margin-top: 52px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-submit {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Footer Spacer */
+    footer.site-footer {
+      max-width: 1440px;
+      margin: 0 auto 60px;
+      padding: 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      header.site-header,
+      section.hero-section,
+      .brands-section,
+      section.portfolio-section,
+      section.contact-section,
+      footer.site-footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-body {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-right {
+        margin-left: 0;
+        max-width: 100%;
+      }
+
+      .hero-services {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .services-left,
+      .services-right {
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+
+      .portfolio-header {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-card {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav.nav-links {
+        display: none;
+      }
+
+      .services-left,
+      .services-right {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .brands-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Scrub Canvas Background -->
+  <canvas id="scroll-canvas"></canvas>
+
+  <!-- Page Sections and Content -->
+  <div class="content-wrapper">
+    <!-- Navbar Header -->
+    <header class="site-header">
+      <a href="#" class="logo">Folioblox</a>
+      <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="btn-contact">
+          Get in touch
+          <span class="arrow-icon">→</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-body">
+        <div class="hero-left">
+          <p class="hero-subtitle">Hey, I'm a</p>
+          <h1 class="hero-title">Creative<br>Director</h1>
+        </div>
+        <div class="hero-right">
+          <h2 class="hero-quote-title">Great design should feel invisible.</h2>
+          <p class="hero-quote-desc">From logo to language, I build brands that connect and convert.</p>
+        </div>
+      </div>
+
+      <!-- Hero Services: split left and right so center face is 100% visible -->
+      <div class="hero-services">
+        <div class="services-left">
+          <div class="service-item">
+            <span class="service-num">#01</span>
+            <span class="service-name">Brand Strategy</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num">#02</span>
+            <span class="service-name">Brand Identity Design</span>
+          </div>
+        </div>
+        <div class="services-right">
+          <div class="service-item">
+            <span class="service-num">#03</span>
+            <span class="service-name">Packaging Design</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num">#04</span>
+            <span class="service-name">Creative Direction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Brands Ribbon -->
+    <div class="brands-section">
+      <div class="brands-card">
+        <span class="brands-label">Trusted by Brands I've<br>Helped Shape</span>
+        <div class="brands-list">
+          <div class="brand-item">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            Supa Blox
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l-5 8 5 8H6l5-8-5-8z"/></svg>
+            </span>
+            Hype Blox
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18V3z"/></svg>
+            </span>
+            Frame Blox
+          </div>
+          <div class="brand-item">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12a8 8 0 0 1 8-8v16a8 8 0 0 1-8-8z"/><path d="M14 4a8 8 0 0 1 6 8 8 8 0 0 1-6 8V4z" opacity="0.4"/></svg>
+            </span>
+            Ultra Blox
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Behind the Designs Section -->
+    <section class="portfolio-section" id="projects">
+      <div class="portfolio-header">
+        <div class="portfolio-header-left">
+          <div class="section-tag">Behind the Designs</div>
+          <h2 class="section-title">Shaping<br>Experiences That<br>Make Life Simpler</h2>
+        </div>
+        <div class="portfolio-header-right">
+          <p class="portfolio-lead">I'm a product designer focused on building clean, intuitive interfaces that solve real-world problems.</p>
+          <div class="portfolio-cta-row">
+            <span class="cta-subtext">Let's Build Something<br>Meaningful Together</span>
+            <a href="#contact" class="btn-orange-pill">
+              Get in touch
+              <span class="circle-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Project Cards -->
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <img src="assets/projects/jacket.jpg" alt="Fashion & Apparel Design">
+        </div>
+        <div class="portfolio-card">
+          <img src="assets/projects/headphones.jpg" alt="Audio & Industrial Design">
+        </div>
+        <div class="portfolio-card">
+          <img src="assets/projects/bottle.jpg" alt="Cosmetics & Packaging Design">
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Scale Section - 100% Transparent, No background visual -->
+    <section class="contact-section" id="contact">
+      <div class="contact-header">
+        <div class="contact-title-wrap">
+          <h2 class="contact-big-title">
+            READY TO<br>
+            GROW
+          </h2>
+          <div class="contact-sub-title-wrap">
+            <div class="lets-talk-badge">
+              <span class="badge-title">LET'S TALK</span>
+              <p class="badge-desc">Drop your contact & details and our team will get back to you.</p>
+            </div>
+            <h2 class="contact-big-title-right">& SCALE YOUR<br>COMPANY?</h2>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been submitted.');">
+        <div class="form-grid">
+          <!-- Field 1 -->
+          <div class="form-group">
+            <label class="form-label">YOUR NAME*</label>
+            <input type="text" class="form-input" placeholder="John Maddison" required>
+          </div>
+
+          <!-- Field 2 -->
+          <div class="form-group">
+            <label class="form-label">YOUR NUMBER*</label>
+            <input type="tel" class="form-input" placeholder="+4 (094) 123 4567" required>
+          </div>
+
+          <!-- Field 3 -->
+          <div class="form-group">
+            <label class="form-label">YOUR EMAIL*</label>
+            <input type="email" class="form-input" placeholder="johnmaddison@gmail.com" required>
+          </div>
+
+          <!-- Field 4 -->
+          <div class="form-group">
+            <label class="form-label">HOW LONG HAVE YOU BEEN IN BUSINESS?</label>
+            <div class="select-wrapper">
+              <select class="form-select">
+                <option value="0-1">0-1 year</option>
+                <option value="1-3">1-3 years</option>
+                <option value="3-5">3-5 years</option>
+                <option value="5+">5+ years</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Field 5 -->
+          <div class="form-group">
+            <label class="form-label">WHAT'S YOUR BIGGEST CHALLENGE IN SCALING RIGHT NOW?</label>
+            <div class="select-wrapper">
+              <select class="form-select">
+                <option value="leads">Need more high quality leads</option>
+                <option value="branding">Brand identity & positioning</option>
+                <option value="product">Product & UI/UX Design</option>
+                <option value="scaling">Operations & team scaling</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Field 6 -->
+          <div class="form-group">
+            <label class="form-label">HOW MUCH DO YOU SPEND ON MARKETING EACH MONTH?</label>
+            <div class="select-wrapper">
+              <select class="form-select">
+                <option value="1-5k">$1,000 - $5,000</option>
+                <option value="5-10k">$5,000 - $10,000</option>
+                <option value="10-25k">$10,000 - $25,000</option>
+                <option value="25k+">$25,000+</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Field 7 -->
+          <div class="form-group">
+            <label class="form-label">WHAT'S YOUR ESTIMATED ANNUAL REVENUE?</label>
+            <div class="select-wrapper">
+              <select class="form-select">
+                <option value="100-500k">$100k - $500k</option>
+                <option value="500k-1m">$500k - $1M</option>
+                <option value="1m-5m">$1M - $5M</option>
+                <option value="5m+">$5M+</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Field 8 -->
+          <div class="form-group">
+            <label class="form-label">ARE YOU RUNNING PAID ADS RIGHT NOW?</label>
+            <div class="select-wrapper">
+              <select class="form-select">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+                <option value="planning">Planning to start soon</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-submit-wrap">
+          <button type="submit" class="btn-orange-pill btn-submit">
+            Submit Application
+            <span class="circle-arrow">→</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>© 2026 Folioblox. All rights reserved.</div>
+      <div>Designed with Smooth Scroll Experience</div>
+    </footer>
+  </div>
+
+  <!-- Smooth Scroll Frame Scrub Engine -->
+  <script>
+    (function () {
+      const TOTAL_FRAMES = 238;
+      const canvas = document.getElementById('scroll-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const images = [];
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastDrawnIndex = -1;
+      const LERP_FACTOR = 0.12;
+
+      function getFramePath(index) {
+        const frameNum = String(index + 1).padStart(3, '0');
+        return `smooth_video_125b5ad7-ezgif-split/ezgif-frame-${frameNum}.jpg`;
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        if (lastDrawnIndex >= 0) {
+          drawFrame(lastDrawnIndex);
+        }
+      }
+
+      function drawFrame(index) {
+        index = Math.max(0, Math.min(TOTAL_FRAMES - 1, index));
+        let img = images[index];
+
+        // Fallback to nearest loaded frame if current frame is loading
+        if (!img || !img.complete || img.naturalWidth === 0) {
+          let nearest = null;
+          let minDiff = Infinity;
+          for (let j = 0; j < TOTAL_FRAMES; j++) {
+            if (images[j] && images[j].complete && images[j].naturalWidth > 0) {
+              const diff = Math.abs(j - index);
+              if (diff < minDiff) {
+                minDiff = diff;
+                nearest = images[j];
+              }
+            }
+          }
+          img = nearest;
+        }
+
+        if (!img) return;
+
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const iw = img.naturalWidth || 1280;
+        const ih = img.naturalHeight || 720;
+
+        // Contain scaling: preserve aspect ratio and center on screen
+        const scale = Math.min(cw / iw, ch / ih);
+        const dw = Math.round(iw * scale);
+        const dh = Math.round(ih * scale);
+        const dx = Math.round((cw - dw) / 2);
+        const dy = Math.round((ch - dh) / 2);
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, dx, dy, dw, dh);
+        lastDrawnIndex = index;
+      }
+
+      function getScrollProgress() {
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+        const maxScroll = scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) return 0;
+        return Math.min(Math.max(scrollY / maxScroll, 0), 1);
+      }
+
+      function onScroll() {
+        targetProgress = getScrollProgress();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+
+      // Preload all frames
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.src = getFramePath(i);
+        img.onload = () => {
+          if (i === 0 && lastDrawnIndex === -1) {
+            drawFrame(0);
+          } else if (Math.round(currentProgress * (TOTAL_FRAMES - 1)) === i) {
+            drawFrame(i);
+          }
+        };
+        images.push(img);
+      }
+
+      // Physics interpolation loop
+      function tick() {
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.0001) {
+          currentProgress += diff * LERP_FACTOR;
+        } else {
+          currentProgress = targetProgress;
+        }
+
+        const targetIndex = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+        if (targetIndex !== lastDrawnIndex) {
+          drawFrame(targetIndex);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      resizeCanvas();
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
