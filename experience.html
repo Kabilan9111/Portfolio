@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Experience — Kabilan G | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff5722;
+      --accent-gradient: linear-gradient(135deg, #ff6b3d 0%, #ff4500 100%);
+      --bg: #000000;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.65);
+      --text-dim: rgba(255, 255, 255, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Ambient Lighting */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -150px;
+      right: 15%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 87, 34, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -100px;
+      left: 10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 87, 34, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 48px 100px;
+    }
+
+    /* Site Header Navigation */
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 48px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-back-portfolio {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 8px 18px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-back-portfolio:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateX(-3px);
+    }
+
+    /* Page Header */
+    .experience-page-header {
+      max-width: 860px;
+      margin-bottom: 56px;
+      text-align: left;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 0 16px rgba(255, 87, 34, 0.4);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .page-title {
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .page-title .accent-text {
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(255, 87, 34, 0.4);
+    }
+
+    .page-subtitle {
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    /* Experience Grid */
+    .all-experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 1100px) {
+      .all-experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-wrapper {
+        padding: 24px 20px 80px;
+      }
+      .all-experience-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Highly Transparent Glassmorphism Card */
+    .experience-card {
+      background: rgba(16, 16, 22, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 400px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    }
+
+    .experience-card:hover {
+      transform: translateY(-8px);
+      background: rgba(24, 24, 32, 0.4);
+      border-color: rgba(255, 87, 34, 0.4);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 87, 34, 0.2);
+    }
+
+    .experience-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .experience-type-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(255, 87, 34, 0.1);
+      border: 1px solid rgba(255, 87, 34, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .experience-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .company-initials {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .experience-card:hover .experience-logo-box {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.45);
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.3);
+    }
+
+    .experience-card:hover .company-initials {
+      color: #ffffff;
+    }
+
+    .experience-card-body {
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .experience-company {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .experience-role {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.2px;
+      margin-bottom: 14px;
+    }
+
+    .experience-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .experience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .experience-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .experience-card:hover .experience-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .btn-see-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s ease;
+      margin-top: auto;
+    }
+
+    .btn-see-more .see-more-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 87, 34, 0.12);
+      border: 1px solid rgba(255, 87, 34, 0.25);
+      color: var(--accent);
+      transition: all 0.25s ease;
+    }
+
+    .experience-card:hover .btn-see-more {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .experience-card:hover .btn-see-more .see-more-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 87, 34, 0.5);
+    }
+
+    /* Modal Styling */
+    .project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-modal.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .modal-window {
+      position: relative;
+      background: rgba(18, 18, 24, 0.95);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 44px 40px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 87, 34, 0.14);
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-modal.is-active .modal-window {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: -0.8px;
+      margin-bottom: 4px;
+      padding-right: 40px;
+    }
+
+    .modal-subtitle-role {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .modal-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-section-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .modal-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 14px;
+    }
+
+    .modal-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-features-list li {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-features-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+
+    .modal-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <div class="page-wrapper">
+    <header class="site-header">
+      <a href="index.html" class="logo">Folioblox</a>
+      <a href="index.html#experience" class="btn-back-portfolio">
+        <span>← Back to Portfolio</span>
+      </a>
+    </header>
+
+    <div class="experience-page-header">
+      <div class="section-badge">
+        <span class="badge-dot"></span>
+        EXPERIENCE
+      </div>
+      <h1 class="page-title">Professional Experience & <span class="accent-text">Real-World Execution.</span></h1>
+      <p class="page-subtitle">Turning technical knowledge into practical solutions through professional experiences, collaborative development and real-world problem solving.</p>
+    </div>
+
+    <!-- Responsive Grid of All Experience -->
+    <div class="all-experience-grid" id="experience-grid">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+
+  <!-- Experience Detail Modal -->
+  <div id="experience-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeExperienceModal()"></div>
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeExperienceModal()" aria-label="Close experience details">✕</button>
+      <div id="experience-modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const EXPERIENCES_CATALOG = [
+      {
+        id: "mindgenix",
+        initials: "MG",
+        company: "MindGenix",
+        role: "Full Stack Developer Intern",
+        type: "Internship",
+        project: "Patient Management Platform",
+        summary: "Worked on developing a patient management platform, contributing to patient, doctor and pharmacy portals, doctor slot booking, invoice generation, and medicine-ordering workflows.",
+        technologies: ["React", "C#", "ASP.NET", "SQL Server"],
+        responsibilities: [
+          "Worked on developing a patient management platform.",
+          "Contributed to patient, doctor and pharmacy portals.",
+          "Worked on doctor slot booking and patient management functionality.",
+          "Worked on invoice generation and assignment workflows.",
+          "Contributed to pharmacy supplier medicine-ordering functionality."
+        ],
+        details: "Built responsive frontend views in React paired with backend ASP.NET and C# API services. Configured SQL Server relational schemas and stored procedures to handle multi-portal authentication, appointment scheduling queues, and billing invoice generation."
+      },
+      {
+        id: "altruisty",
+        initials: "AL",
+        company: "Altruisty",
+        role: "AI Engineer Intern",
+        type: "Internship",
+        project: "Sales & Spend Forecasting Analytics",
+        summary: "Worked on business sales and financial analysis, developing analytical solutions for monthly profit/loss forecasting, adjustable advertising and product-spend forecasting, and data-driven decision-making.",
+        technologies: ["Python", "Power BI", "Excel", "Database Technologies"],
+        responsibilities: [
+          "Worked on business sales and financial analysis.",
+          "Developed analytical solutions for monthly profit/loss forecasting.",
+          "Worked on adjustable advertising and product-spend forecasting.",
+          "Explored data-driven approaches to business decision-making."
+        ],
+        details: "Utilized Python data processing pipelines to clean and structure transaction datasets. Built dynamic Power BI reporting models featuring scenario parameters for marketing spend sensitivity, gross profit projections, and executive sales intelligence."
+      },
+      {
+        id: "ggslaw",
+        initials: "GGS",
+        company: "GGS Law Associates",
+        role: "Freelance Developer",
+        type: "Freelance",
+        project: "LexFlow — Law Management Software",
+        summary: "Developed features for LexFlow law management application, implementing bulk email/WhatsApp messaging, PDF splitting, client-wise document management, Excel contact importing, and database-driven functionality.",
+        technologies: ["React", "Python", "FastAPI", "PostgreSQL", "AWS S3", "SQLAlchemy"],
+        responsibilities: [
+          "Developed features for a law management application.",
+          "Implemented bulk email and WhatsApp messaging functionality.",
+          "Worked on PDF splitting and client-wise document management.",
+          "Implemented Excel contact importing and selection.",
+          "Worked on database-driven application functionality."
+        ],
+        details: "Designed a high-performance backend using Python, FastAPI, and SQLAlchemy running on PostgreSQL. Implemented cloud document storage on AWS S3 with automated multi-page PDF splitting. Integrated messaging APIs for client communication and Excel batch ingestion."
+      }
+    ];
+
+    function renderExperience() {
+      const grid = document.getElementById('experience-grid');
+      if (!grid) return;
+
+      grid.innerHTML = EXPERIENCES_CATALOG.map(exp => `
+        <div class="experience-card" onclick="openExperienceModal('${exp.id}')">
+          <div>
+            <div class="experience-card-top">
+              <span class="experience-type-badge">${exp.type}</span>
+              <div class="experience-logo-box">
+                <span class="company-initials">${exp.initials}</span>
+              </div>
+            </div>
+            <div class="experience-card-body">
+              <h3 class="experience-company">${exp.company}</h3>
+              <p class="experience-role">${exp.role}</p>
+              <p class="experience-desc">${exp.summary}</p>
+            </div>
+          </div>
+          <div>
+            <div class="experience-tags">
+              ${exp.technologies.map(t => `<span class="experience-tag">${t}</span>`).join('')}
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openExperienceModal('${exp.id}')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openExperienceModal(expId) {
+      const exp = EXPERIENCES_CATALOG.find(item => item.id === expId);
+      if (!exp) return;
+
+      const modalContent = document.getElementById('experience-modal-content');
+      if (!modalContent) return;
+
+      modalContent.innerHTML = `
+        <div class="modal-category">${exp.type} • ${exp.project}</div>
+        <h2 class="modal-title">${exp.company}</h2>
+        <div class="modal-subtitle-role">${exp.role}</div>
+        
+        <div class="modal-section-title">Overview</div>
+        <p class="modal-text">${exp.summary}</p>
+
+        <div class="modal-section-title">Work & Responsibilities</div>
+        <ul class="modal-features-list">
+          ${exp.responsibilities.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+        
+        <div class="modal-section-title">Technologies Used</div>
+        <div class="modal-tags">
+          ${exp.technologies.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+        </div>
+        
+        <div class="modal-section-title">Implementation & Technical Contributions</div>
+        <p class="modal-text">${exp.details}</p>
+      `;
+
+      const modal = document.getElementById('experience-modal');
+      if (modal) {
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Update URL hash for refresh resilience
+      if (window.history.pushState) {
+        window.history.pushState(null, '', '#' + expId);
+      }
+    }
+
+    function closeExperienceModal() {
+      const modal = document.getElementById('experience-modal');
+      if (modal) {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      if (window.history.pushState) {
+        window.history.pushState(null, '', window.location.pathname);
+      }
+    }
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeExperienceModal();
+    });
+
+    // Initial render
+    renderExperience();
+
+    // Handle deep linking via hash or query param (e.g. ?id=mindgenix or #mindgenix)
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryId = urlParams.get('id');
+      const hashId = window.location.hash ? window.location.hash.substring(1) : null;
+      const targetId = queryId || hashId;
+      if (targetId) {
+        openExperienceModal(targetId);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1423,6 +1423,261 @@
       padding: 5px 14px;
     }
 
+    /* Experience Section - Matching Projects Section Glassmorphism */
+    section.experience-section {
+      max-width: 1440px;
+      margin: 80px auto 140px;
+      padding: 60px 48px;
+      position: relative;
+      background: transparent;
+    }
+
+    .experience-header {
+      max-width: 860px;
+      margin-bottom: 56px;
+      text-align: left;
+    }
+
+    .experience-title {
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -1.2px;
+      color: #ffffff;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .experience-subtitle {
+      font-size: clamp(16px, 1.4vw, 18px);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 740px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .featured-experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 1024px) {
+      .featured-experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section.experience-section {
+        padding: 40px 24px;
+        margin: 40px auto 80px;
+      }
+      .featured-experience-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Highly Transparent Glassmorphism Experience Card */
+    .experience-card {
+      background: rgba(16, 16, 22, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 390px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    }
+
+    .experience-card:hover {
+      transform: translateY(-8px);
+      background: rgba(24, 24, 32, 0.35);
+      border-color: rgba(255, 87, 34, 0.4);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 87, 34, 0.2);
+    }
+
+    .experience-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .experience-type-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(255, 87, 34, 0.1);
+      border: 1px solid rgba(255, 87, 34, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .experience-logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .company-initials {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .experience-card:hover .experience-logo-box {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.45);
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.3);
+    }
+
+    .experience-card:hover .company-initials {
+      color: #ffffff;
+    }
+
+    .experience-card-body {
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .experience-company {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .experience-role {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.2px;
+      margin-bottom: 14px;
+    }
+
+    .experience-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .experience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .experience-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .experience-card:hover .experience-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* Bottom-Right "See All Experience ->" Link */
+    .experience-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .btn-all-experience {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 10px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-all-experience .btn-arrow-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 10px rgba(255, 87, 34, 0.4);
+    }
+
+    .btn-all-experience:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 87, 34, 0.45);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 87, 34, 0.2);
+    }
+
+    .btn-all-experience:hover .btn-arrow-circle {
+      transform: translateX(3px);
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.7);
+    }
+
     /* Color Palette Section - 100% Transparent */
     section.palette-section {
       max-width: 1440px;
@@ -2363,7 +2618,117 @@
       </div>
     </section>
 
-    <!-- Color Palette Section - 100% Transparent, No background visual -->
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience">
+      <div class="experience-header">
+        <div class="section-badge">
+          <span class="badge-dot"></span>
+          EXPERIENCE
+        </div>
+        <h2 class="experience-title">Where Ideas Meet Real-World Execution.</h2>
+        <p class="experience-subtitle">Turning technical knowledge into practical solutions through professional experiences, collaborative development and real-world problem solving.</p>
+      </div>
+
+      <!-- 3 Experience Cards on Main Page -->
+      <div class="featured-experience-grid">
+        <!-- CARD 01 — MindGenix -->
+        <div class="experience-card" onclick="openExperienceModal('mindgenix')">
+          <div>
+            <div class="experience-card-top">
+              <span class="experience-type-badge">Internship</span>
+              <div class="experience-logo-box">
+                <span class="company-initials">MG</span>
+              </div>
+            </div>
+            <div class="experience-card-body">
+              <h3 class="experience-company">MindGenix</h3>
+              <p class="experience-role">Full Stack Developer Intern</p>
+              <p class="experience-desc">Worked on developing a patient management platform, contributing to patient, doctor and pharmacy portals, doctor slot booking, invoice generation, and medicine-ordering workflows.</p>
+            </div>
+          </div>
+          <div>
+            <div class="experience-tags">
+              <span class="experience-tag">React</span>
+              <span class="experience-tag">C#</span>
+              <span class="experience-tag">ASP.NET</span>
+              <span class="experience-tag">SQL Server</span>
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openExperienceModal('mindgenix')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 02 — Altruisty -->
+        <div class="experience-card" onclick="openExperienceModal('altruisty')">
+          <div>
+            <div class="experience-card-top">
+              <span class="experience-type-badge">Internship</span>
+              <div class="experience-logo-box">
+                <span class="company-initials">AL</span>
+              </div>
+            </div>
+            <div class="experience-card-body">
+              <h3 class="experience-company">Altruisty</h3>
+              <p class="experience-role">AI Engineer Intern</p>
+              <p class="experience-desc">Worked on business sales and financial analysis, developing analytical solutions for monthly profit/loss forecasting, adjustable advertising and product-spend forecasting, and data-driven decision-making.</p>
+            </div>
+          </div>
+          <div>
+            <div class="experience-tags">
+              <span class="experience-tag">Python</span>
+              <span class="experience-tag">Power BI</span>
+              <span class="experience-tag">Excel</span>
+              <span class="experience-tag">Database Technologies</span>
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openExperienceModal('altruisty')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 03 — GGS Law Associates -->
+        <div class="experience-card" onclick="openExperienceModal('ggslaw')">
+          <div>
+            <div class="experience-card-top">
+              <span class="experience-type-badge">Freelance</span>
+              <div class="experience-logo-box">
+                <span class="company-initials">GGS</span>
+              </div>
+            </div>
+            <div class="experience-card-body">
+              <h3 class="experience-company">GGS Law Associates</h3>
+              <p class="experience-role">Freelance Developer</p>
+              <p class="experience-desc">Developed features for LexFlow law management application, implementing bulk email/WhatsApp messaging, PDF splitting, client-wise document management, Excel contact importing, and database-driven functionality.</p>
+            </div>
+          </div>
+          <div>
+            <div class="experience-tags">
+              <span class="experience-tag">React</span>
+              <span class="experience-tag">Python</span>
+              <span class="experience-tag">FastAPI</span>
+              <span class="experience-tag">PostgreSQL</span>
+              <span class="experience-tag">AWS S3</span>
+              <span class="experience-tag">SQLAlchemy</span>
+            </div>
+            <button class="btn-see-more" type="button" onclick="event.stopPropagation(); openExperienceModal('ggslaw')">
+              <span>See More</span>
+              <span class="see-more-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right "See All Experience ->" Link -->
+      <div class="experience-footer-row">
+        <a href="experience.html" class="btn-all-experience">
+          <span>See All Experience</span>
+          <span class="btn-arrow-circle">→</span>
+        </a>
+      </div>
+    </section>
     <section class="palette-section" id="palette">
       <div class="section-badge">
         <span class="badge-dot"></span>
@@ -2987,8 +3352,111 @@
 
     // Close on Escape key
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeProjectModal();
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeExperienceModal();
+      }
     });
+
+    // Professional Experience Data & Modal Logic
+    const EXPERIENCE_DATA = {
+      mindgenix: {
+        id: "mindgenix",
+        company: "MindGenix",
+        role: "Full Stack Developer Intern",
+        type: "Internship",
+        project: "Patient Management Platform",
+        summary: "Contributed to developing a comprehensive patient management ecosystem connecting patients, healthcare practitioners, and pharmacy fulfillment operations.",
+        technologies: ["React", "C#", "ASP.NET", "SQL Server"],
+        responsibilities: [
+          "Worked on developing a patient management platform.",
+          "Contributed to patient, doctor and pharmacy portals.",
+          "Worked on doctor slot booking and patient management functionality.",
+          "Worked on invoice generation and assignment workflows.",
+          "Contributed to pharmacy supplier medicine-ordering functionality."
+        ],
+        details: "Built responsive frontend views in React paired with backend ASP.NET and C# API services. Configured SQL Server relational schemas and stored procedures to handle multi-portal authentication, appointment scheduling queues, and billing invoice generation."
+      },
+      altruisty: {
+        id: "altruisty",
+        company: "Altruisty",
+        role: "AI Engineer Intern",
+        type: "Internship",
+        project: "Sales & Spend Forecasting Analytics",
+        summary: "Developed data-driven analytical forecasting models and business intelligence dashboards to guide sales and expenditure optimization.",
+        technologies: ["Python", "Power BI", "Excel", "Database Technologies"],
+        responsibilities: [
+          "Worked on business sales and financial analysis.",
+          "Developed analytical solutions for monthly profit/loss forecasting.",
+          "Worked on adjustable advertising and product-spend forecasting.",
+          "Explored data-driven approaches to business decision-making."
+        ],
+        details: "Utilized Python data processing pipelines to clean and structure transaction datasets. Built dynamic Power BI reporting models featuring scenario parameters for marketing spend sensitivity, gross profit projections, and executive sales intelligence."
+      },
+      ggslaw: {
+        id: "ggslaw",
+        company: "GGS Law Associates",
+        role: "Freelance Developer",
+        type: "Freelance",
+        project: "LexFlow — Law Management Software",
+        summary: "Engineered core modules for LexFlow, a bespoke legal workflow application designed for law firm operations, client communication, and case document management.",
+        technologies: ["React", "Python", "FastAPI", "PostgreSQL", "AWS S3", "SQLAlchemy"],
+        responsibilities: [
+          "Developed features for a law management application.",
+          "Implemented bulk email and WhatsApp messaging functionality.",
+          "Worked on PDF splitting and client-wise document management.",
+          "Implemented Excel contact importing and selection.",
+          "Worked on database-driven application functionality."
+        ],
+        details: "Designed a high-performance backend using Python, FastAPI, and SQLAlchemy running on PostgreSQL. Implemented cloud document storage on AWS S3 with automated multi-page PDF splitting. Integrated messaging APIs for client communication and Excel batch ingestion."
+      }
+    };
+
+    function openExperienceModal(expId) {
+      const exp = EXPERIENCE_DATA[expId];
+      if (!exp) return;
+
+      const modalContent = document.getElementById('experience-modal-content');
+      if (!modalContent) return;
+
+      modalContent.innerHTML = `
+        <div class="modal-category">${exp.type} • ${exp.project}</div>
+        <h2 class="modal-title">${exp.company}</h2>
+        <div class="experience-role" style="font-size: 16px; margin-top: -16px; margin-bottom: 24px;">${exp.role}</div>
+        
+        <div class="modal-section-title">Overview</div>
+        <p class="modal-text">${exp.summary}</p>
+
+        <div class="modal-section-title">Work & Responsibilities</div>
+        <ul class="modal-features-list">
+          ${exp.responsibilities.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+        
+        <div class="modal-section-title">Technologies Used</div>
+        <div class="modal-tags">
+          ${exp.technologies.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+        </div>
+        
+        <div class="modal-section-title">Implementation & Technical Contributions</div>
+        <p class="modal-text">${exp.details}</p>
+      `;
+
+      const modal = document.getElementById('experience-modal');
+      if (modal) {
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeExperienceModal() {
+      const modal = document.getElementById('experience-modal');
+      if (modal) {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
   </script>
 
   <!-- Project Detail Modal -->
@@ -2997,6 +3465,15 @@
     <div class="modal-window">
       <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close project details">✕</button>
       <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Experience Detail Modal -->
+  <div id="experience-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeExperienceModal()"></div>
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeExperienceModal()" aria-label="Close experience details">✕</button>
+      <div id="experience-modal-content"></div>
     </div>
   </div>
 </body>
