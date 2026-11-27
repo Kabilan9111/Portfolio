@@ -346,16 +346,101 @@
       height: 18px;
     }
 
-    /* Section: Behind the Designs - 100% Transparent */
-    section.portfolio-section {
+    /* About Me Section - Scroll-triggered Storytelling */
+    section.about-section {
       max-width: 1440px;
-      margin: 60px auto 140px;
-      padding: 64px 48px 72px;
+      margin: 80px auto 140px;
+      padding: 60px 48px;
       background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: none;
-      border-radius: 40px;
+      position: relative;
+    }
+
+    .about-container {
+      max-width: 920px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      text-shadow: 0 0 16px rgba(255, 87, 34, 0.4);
+    }
+
+    .about-badge .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .about-story {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      text-align: left;
+    }
+
+    .story-item {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(3px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+      text-align: left;
+    }
+
+    .story-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .story-intro {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.34;
+      color: #ffffff;
+      letter-spacing: -0.8px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .story-supporting,
+    .story-achievement,
+    .story-closing {
+      font-size: clamp(17px, 1.6vw, 20px);
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: -0.1px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      max-width: 900px;
+    }
+
+    .story-achievement .highlight-phrase {
+      color: var(--accent);
+      font-weight: 700;
+      text-shadow: 0 0 16px rgba(255, 87, 34, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .story-item {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
     }
 
     .portfolio-header {
@@ -1434,35 +1519,26 @@
 
     </section>
 
-    <!-- Behind the Designs Section -->
-    <section class="portfolio-section" id="projects">
-      <div class="portfolio-header">
-        <div class="portfolio-header-left">
-          <div class="section-tag">Behind the Designs</div>
-          <h2 class="section-title">Shaping<br>Experiences That<br>Make Life Simpler</h2>
+    <!-- About Me Section -->
+    <section class="about-section" id="about">
+      <div class="about-container">
+        <div class="about-badge story-item" data-index="0">
+          <span class="badge-dot"></span>
+          ABOUT ME
         </div>
-        <div class="portfolio-header-right">
-          <p class="portfolio-lead">I'm a product designer focused on building clean, intuitive interfaces that solve real-world problems.</p>
-          <div class="portfolio-cta-row">
-            <span class="cta-subtext">Let's Build Something<br>Meaningful Together</span>
-            <a href="#contact" class="btn-orange-pill">
-              Get in touch
-              <span class="circle-arrow">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Project Cards -->
-      <div class="portfolio-grid">
-        <div class="portfolio-card">
-          <img src="assets/projects/jacket.jpg" alt="Fashion & Apparel Design">
-        </div>
-        <div class="portfolio-card">
-          <img src="assets/projects/headphones.jpg" alt="Audio & Industrial Design">
-        </div>
-        <div class="portfolio-card">
-          <img src="assets/projects/bottle.jpg" alt="Cosmetics & Packaging Design">
+        <div class="about-story">
+          <p class="story-item story-intro" data-index="1">
+            I bridge business requirements and technology by designing solutions, developing full-stack applications, working on AI-driven projects, and building intelligent automated systems.
+          </p>
+          <p class="story-item story-supporting" data-index="2">
+            With an interest in both business strategy and technology, I focus on understanding real-world problems, translating requirements into technical solutions, and turning ideas into functional digital products.
+          </p>
+          <p class="story-item story-achievement" data-index="3">
+            I have participated in <span class="highlight-phrase">30+ hackathons, reaching the finals and semifinals in multiple competitions</span>, where I have explored innovative ideas, collaborated with teams, and developed solutions to real-world challenges.
+          </p>
+          <p class="story-item story-closing" data-index="4">
+            I am continuously exploring emerging technologies, AI, intelligent automation, and scalable system development to build solutions that create meaningful impact.
+          </p>
         </div>
       </div>
     </section>
@@ -2026,6 +2102,44 @@
 
       // Initial short delay before typing starts
       setTimeout(typeLoop, 500);
+    })();
+
+    // About Me scroll-triggered storytelling animation
+    (function initAboutStorytelling() {
+      const storyItems = document.querySelectorAll('.about-section .story-item');
+      if (!storyItems.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        storyItems.forEach(el => el.classList.add('in-view'));
+        return;
+      }
+
+      // Check if user prefers reduced motion
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        storyItems.forEach(el => el.classList.add('in-view'));
+        return;
+      }
+
+      let revealedCount = 0;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            const index = parseInt(target.getAttribute('data-index') || revealedCount, 10);
+            target.style.transitionDelay = `${Math.min(index * 0.22, 0.9)}s`;
+            target.classList.add('in-view');
+            revealedCount++;
+            observer.unobserve(target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -50px 0px',
+        threshold: 0.15
+      });
+
+      storyItems.forEach(item => observer.observe(item));
     })();
   </script>
 </body>
