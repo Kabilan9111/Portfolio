@@ -191,25 +191,68 @@
     }
 
     .hero-right {
-      max-width: 320px;
+      max-width: 360px;
       text-align: left;
       margin-top: 20px;
     }
 
     .hero-quote-title {
-      font-size: 22px;
-      font-weight: 600;
+      font-size: clamp(20px, 2.2vw, 24px);
+      font-weight: 700;
       line-height: 1.35;
       color: #ffffff;
-      margin-bottom: 12px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      margin-bottom: 14px;
+      letter-spacing: -0.2px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
-    .hero-quote-desc {
-      font-size: 14px;
-      line-height: 1.6;
+    .hero-roles-wrap {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 52px;
+    }
+
+    .hero-roles-intro {
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-muted);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-typed-box {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      white-space: nowrap;
+    }
+
+    .hero-typed-role {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FF5722;
+      letter-spacing: -0.2px;
+      text-shadow: 0 0 16px rgba(255, 87, 34, 0.45);
+    }
+
+    .typed-cursor {
+      display: inline-block;
+      font-weight: 300;
+      font-size: 16px;
+      color: #FF5722;
+      margin-left: 2px;
+      opacity: 1;
+      animation: cursorBlink 0.9s infinite;
+      user-select: none;
+    }
+
+    @keyframes cursorBlink {
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0; }
+      100% { opacity: 1; }
     }
 
     /* Hero Services List (Left & Right flanking to keep face 100% clear) */
@@ -1375,12 +1418,17 @@
     <section class="hero-section" id="home">
       <div class="hero-body">
         <div class="hero-left">
-          <p class="hero-subtitle">Hey, I'm a</p>
-          <h1 class="hero-title">Creative<br>Director</h1>
+          <p class="hero-subtitle">Hey, I'm</p>
+          <h1 class="hero-title">Kabilan G</h1>
         </div>
         <div class="hero-right">
-          <h2 class="hero-quote-title">Great design should feel invisible.</h2>
-          <p class="hero-quote-desc">From logo to language, I build brands that connect and convert.</p>
+          <h2 class="hero-quote-title">I build reliable digital systems for ambitious teams.</h2>
+          <div class="hero-roles-wrap">
+            <span class="hero-roles-intro">I work as</span>
+            <div class="hero-typed-box">
+              <span id="typed-role-text" class="hero-typed-role"></span><span class="typed-cursor" aria-hidden="true">|</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1987,6 +2035,53 @@
       targetProgress = getScrollProgress();
       currentProgress = targetProgress;
       requestAnimationFrame(tick);
+    })();
+
+    // Professional roles typing & deleting animation
+    (function initHeroTypewriter() {
+      const roles = [
+        "Full Stack Developer",
+        "Technical Business Analyst",
+        "AI Project Developer",
+        "AI Automation Specialist",
+        "Intelligent System Builder"
+      ];
+      const roleEl = document.getElementById('typed-role-text');
+      if (!roleEl) return;
+
+      let roleIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const currentRole = roles[roleIndex];
+
+        if (isDeleting) {
+          charIndex = Math.max(0, charIndex - 1);
+          roleEl.textContent = currentRole.substring(0, charIndex);
+        } else {
+          charIndex = Math.min(currentRole.length, charIndex + 1);
+          roleEl.textContent = currentRole.substring(0, charIndex);
+        }
+
+        let stepDelay = isDeleting ? 30 : 65;
+
+        if (!isDeleting && charIndex === currentRole.length) {
+          // Pause when role is fully typed
+          stepDelay = 2000;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          // Move to next role and pause briefly before typing
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          stepDelay = 400;
+        }
+
+        setTimeout(typeLoop, stepDelay);
+      }
+
+      // Initial short delay before typing starts
+      setTimeout(typeLoop, 500);
     })();
   </script>
 </body>
