@@ -789,7 +789,7 @@
     /* Contact / Scale Section - 100% Transparent, No background visual */
     section.contact-section {
       max-width: 1440px;
-      margin: 80px auto 140px;
+      margin: 80px auto 80px;
       padding: 40px 48px;
       background: transparent;
       border: none;
@@ -851,229 +851,6 @@
       color: #ffffff;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
     }
-
-    /* Minimal Underline Form */
-    .contact-form {
-      width: 100%;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px 56px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .form-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: #ffffff;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    .form-input {
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      background: transparent;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 16px;
-      padding: 10px 0 14px;
-      width: 100%;
-      outline: none;
-      transition: border-color 0.3s ease;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    .form-input::placeholder {
-      color: rgba(255, 255, 255, 0.45);
-      font-size: 15px;
-    }
-
-    .form-input:focus {
-      border-bottom-color: var(--accent);
-    }
-
-    .select-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    .form-select {
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      background: transparent;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 16px;
-      padding: 10px 30px 14px 0;
-      width: 100%;
-      outline: none;
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      transition: border-color 0.3s ease;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    .form-select option {
-      background: #111111;
-      color: #ffffff;
-    }
-
-    .form-select:focus {
-      border-bottom-color: var(--accent);
-    }
-
-    .select-arrow {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 14px;
-    }
-
-    .form-submit-wrap {
-      margin-top: 52px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .btn-submit {
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    /* Contact Channels Cards - Glassmorphism Contact Options */
-    .contact-channels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 56px;
-    }
-
-    .contact-channel-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 22px 24px;
-      background: rgba(16, 16, 22, 0.35);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px;
-      text-decoration: none;
-      color: #ffffff;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-channel-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-    }
-
-    .contact-channel-card:hover {
-      transform: translateY(-4px);
-      background: rgba(24, 24, 34, 0.5);
-      border-color: rgba(255, 87, 34, 0.45);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 87, 34, 0.2);
-    }
-
-    .contact-channel-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      flex-shrink: 0;
-      transition: all 0.3s ease;
-    }
-
-    .contact-channel-card:hover .contact-channel-icon {
-      background: rgba(255, 87, 34, 0.18);
-      border-color: rgba(255, 87, 34, 0.45);
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(255, 87, 34, 0.35);
-    }
-
-    .contact-channel-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-      flex-grow: 1;
-    }
-
-    .contact-channel-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .contact-channel-value {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .contact-channel-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.6);
-      flex-shrink: 0;
-      transition: all 0.25s ease;
-    }
-
-    .contact-channel-card:hover .contact-channel-arrow {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      transform: translate(2px, -2px);
-      box-shadow: 0 0 12px rgba(255, 87, 34, 0.5);
-    }
-
-    @media (max-width: 1024px) {
-      .contact-channels-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-    }
-
 
     /* Reusable Section Badge */
     .section-badge {
@@ -2278,424 +2055,7 @@
       background: #0d0e12;
     }
 
-    /* Stats Section - 100% Transparent, No background visual */
-    section.stats-section {
-      max-width: 1440px;
-      margin: 100px auto 140px;
-      padding: 40px 48px;
-      background: transparent;
-      border: none;
-      position: relative;
-    }
-
-    .stats-top-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 36px;
-    }
-
-    .stats-top-label {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stat-number {
-      font-size: clamp(68px, 9vw, 115px);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -3px;
-      color: #ffffff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .stat-number .stat-unit {
-      font-size: clamp(24px, 3.2vw, 42px);
-      font-weight: 600;
-      letter-spacing: -1px;
-      color: var(--text-muted);
-    }
-
-    .stat-desc {
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      max-width: 440px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Studio / Person Feature Section - Matching Target Image 2 Exactly */
-    section.studio-feature-section {
-      max-width: 1440px;
-      margin: 120px auto 160px;
-      padding: 40px 48px;
-      background: transparent;
-      border: none;
-      position: relative;
-      min-height: 600px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .studio-section-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      min-height: 520px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Big Centered 2-Line Headline */
-    .studio-big-text-center {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      user-select: none;
-      z-index: 1;
-    }
-
-    .studio-big-line {
-      display: block;
-      font-size: clamp(96px, 17vw, 230px);
-      font-weight: 900;
-      line-height: 0.88;
-      letter-spacing: -6px;
-      color: #ffffff;
-      text-transform: uppercase;
-      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95);
-      width: 100%;
-    }
-
-    /* Center Floating Card Overlaid On Top */
-    .studio-floating-center-card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: clamp(210px, 20vw, 270px);
-      aspect-ratio: 3.5 / 4.4;
-      z-index: 2;
-    }
-
-    .card-inner-frame {
-      width: 100%;
-      height: 100%;
-      border-radius: 28px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 0, 0, 0.8);
-      background: #000;
-    }
-
-    .card-inner-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .studio-floating-center-card:hover .card-inner-frame img {
-      transform: scale(1.05);
-    }
-
-    /* Floating Pill Badges */
-    .card-pill-tag {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(14, 14, 14, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 6px 18px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #ffffff;
-      white-space: nowrap;
-      z-index: 10;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-pill-tag.tag-top {
-      top: -16px;
-    }
-
-    .card-pill-tag.tag-bottom {
-      bottom: -16px;
-    }
-
-    .tag-plus {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Top Right Studio Bio as shown in Image 2 */
-    .studio-bio-top-right {
-      position: absolute;
-      top: 8%;
-      right: 3%;
-      max-width: 250px;
-      text-align: left;
-      z-index: 3;
-    }
-
-    .studio-since {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    .studio-bio-desc {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-muted);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Footer - Matching Target Image 3 Exactly */
-    footer.site-footer {
-      max-width: 1440px;
-      margin: 100px auto 40px;
-      padding: 60px 48px 40px;
-      background: transparent;
-      border: none;
-      position: relative;
-      z-index: 10;
-    }
-
-    .footer-top-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-      gap: 48px;
-      align-items: flex-start;
-    }
-
-    .footer-brand-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: #ffffff;
-      margin-bottom: 16px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    .footer-tagline {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      max-width: 290px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    .footer-col-heading {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 22px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    .footer-link-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .footer-link-list a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s ease, transform 0.2s ease;
-      display: inline-block;
-    }
-
-    .footer-link-list a:hover {
-      color: #ffffff;
-      transform: translateX(3px);
-    }
-
-    .footer-direct-email {
-      display: block;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      transition: color 0.2s ease;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    .footer-direct-email:hover {
-      color: var(--accent);
-    }
-
-    .footer-direct-location {
-      font-size: 14px;
-      color: var(--text-dim);
-      display: block;
-    }
-
-    .footer-divider-line {
-      width: 100%;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.12);
-      margin: 54px 0 28px;
-    }
-
-    .footer-bottom-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-
-    .footer-back-to-top {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: color 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .footer-back-to-top:hover {
-      color: #ffffff;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      header.site-header,
-      section.hero-section,
-      .brands-section,
-      section.portfolio-section,
-      section.workflow-section,
-      section.palette-section,
-      section.stats-section,
-      section.studio-feature-section,
-      section.contact-section,
-      footer.site-footer {
-        padding-left: 24px;
-        padding-right: 24px;
-      }
-
-      .stats-top-row,
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .studio-bio-top-right {
-        position: static;
-        text-align: left;
-        margin-bottom: 32px;
-        max-width: 100%;
-      }
-
-      .studio-giant-line {
-        font-size: clamp(52px, 12vw, 100px);
-        letter-spacing: -2px;
-      }
-
-      .footer-top-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 36px;
-      }
-
-      .palette-showcase {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .palette-wheel-wrap {
-        order: -1;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .hero-body {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .hero-right {
-        margin-left: 0;
-        max-width: 100%;
-      }
-
-      .hero-services {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-
-      .services-left,
-      .services-right {
-        gap: 32px;
-        flex-wrap: wrap;
-      }
-
-      .portfolio-header {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-card {
-        aspect-ratio: 4 / 3;
-      }
-    }
+    
 
     @media (max-width: 640px) {
       nav.nav-links {
@@ -2735,7 +2095,385 @@
         margin-bottom: 24px;
       }
     }
-  </style>
+  
+    /* ========================================================
+       Contact Section — Redesigned & Properly Aligned
+       ======================================================== */
+    section.contact-section {
+      max-width: 1440px;
+      margin: 100px auto 120px;
+      padding: 0 48px;
+      background: transparent;
+      border: none;
+      position: relative;
+    }
+
+    .contact-header {
+      max-width: 840px;
+      margin-bottom: 44px;
+      text-align: left;
+    }
+
+    .contact-heading {
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+      color: #ffffff;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .contact-desc {
+      font-size: clamp(16px, 1.4vw, 18px);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 740px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 26px;
+      background: rgba(16, 16, 22, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  background 0.3s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      background: rgba(24, 24, 34, 0.5);
+      border-color: rgba(255, 87, 34, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 87, 34, 0.2);
+    }
+
+    .contact-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover .contact-card-icon {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.45);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.35);
+    }
+
+    .contact-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex-grow: 1;
+    }
+
+    .contact-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .contact-card-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+    }
+
+    .contact-card-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .contact-card:hover .contact-card-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateX(3px);
+      box-shadow: 0 0 12px rgba(255, 87, 34, 0.5);
+    }
+
+    /* ========================================================
+       Professional 3-Column Footer Layout
+       ======================================================== */
+    footer.site-footer {
+      max-width: 1440px;
+      margin: 80px auto 40px;
+      padding: 0 48px;
+      background: transparent;
+      border: none;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-container {
+      width: 100%;
+    }
+
+    .footer-columns-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      align-items: flex-start;
+      padding-bottom: 48px;
+    }
+
+    /* Left Column - Brand */
+    .footer-col-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand-logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .footer-brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .footer-brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: rgba(255, 87, 34, 0.1);
+      border: 1px solid rgba(255, 87, 34, 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 380px;
+    }
+
+    .footer-social-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .footer-social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .footer-social-btn:hover {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.5);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 14px rgba(255, 87, 34, 0.35);
+    }
+
+    /* Column Titles */
+    .footer-col-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    /* Links Lists */
+    .footer-links-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links-list li a {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .footer-links-list li a:hover {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .footer-contact-link {
+      font-size: 14px !important;
+      word-break: break-all;
+    }
+
+    .footer-start-project-link {
+      color: var(--accent) !important;
+      font-weight: 600 !important;
+    }
+
+    .footer-start-project-link:hover {
+      color: #ff784e !important;
+      transform: translateX(4px) !important;
+    }
+
+    /* Divider Line */
+    .footer-divider-line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 32px 0 28px;
+    }
+
+    /* Footer Bottom Row */
+    .footer-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+    }
+
+    .footer-copyright-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .footer-back-to-top:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .footer-back-to-top .arrow-up {
+      font-size: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .footer-back-to-top:hover .arrow-up {
+      transform: translateY(-2px);
+    }
+
+    /* Responsive Design for Contact & Footer */
+    @media (max-width: 1024px) {
+      .footer-columns-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 40px;
+      }
+      .contact-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section.contact-section,
+      footer.site-footer {
+        padding: 0 24px;
+        margin: 60px auto 30px;
+      }
+      .footer-columns-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .footer-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+
+</style>
 </head>
 <body>
   <!-- Fixed Scrub Canvas Background -->
@@ -2805,7 +2543,7 @@
 
     <!-- Area of Expertise Section -->
     <section class="expertise-section" id="expertise">
-      <div class="expertise-header">
+      <div class="expertise-header story-reveal reveal-up">
         <div class="section-badge">
           <span class="badge-dot"></span>
           AREA OF EXPERTISE
@@ -2816,7 +2554,7 @@
 
       <div class="expertise-grid">
         <!-- CARD 01 -->
-        <div class="expertise-card card-stagger-1">
+        <div class="expertise-card card-stagger-1 story-reveal reveal-left reveal-delay-1">
           <div>
             <div class="card-top">
               <div class="card-icon-wrap">
@@ -2847,7 +2585,7 @@
         </div>
 
         <!-- CARD 02 -->
-        <div class="expertise-card card-stagger-2">
+        <div class="expertise-card card-stagger-2 story-reveal reveal-left reveal-delay-2">
           <div>
             <div class="card-top">
               <div class="card-icon-wrap">
@@ -2884,7 +2622,7 @@
         </div>
 
         <!-- CARD 03 -->
-        <div class="expertise-card card-stagger-3">
+        <div class="expertise-card card-stagger-3 story-reveal reveal-center reveal-delay-3">
           <div>
             <div class="card-top">
               <div class="card-icon-wrap">
@@ -2914,7 +2652,7 @@
         </div>
 
         <!-- CARD 04 -->
-        <div class="expertise-card card-stagger-4">
+        <div class="expertise-card card-stagger-4 story-reveal reveal-right reveal-delay-4">
           <div>
             <div class="card-top">
               <div class="card-icon-wrap">
@@ -2944,7 +2682,7 @@
         </div>
 
         <!-- CARD 05 -->
-        <div class="expertise-card card-stagger-5">
+        <div class="expertise-card card-stagger-5 story-reveal reveal-right reveal-delay-5">
           <div>
             <div class="card-top">
               <div class="card-icon-wrap">
@@ -2976,7 +2714,7 @@
     </section>
     <!-- Projects Section (Replacing Workflow Plan) -->
     <section class="projects-section" id="projects">
-      <div class="projects-header">
+      <div class="projects-header story-reveal reveal-up">
         <div class="section-badge">
           <span class="badge-dot"></span>
           PROJECTS
@@ -2988,7 +2726,7 @@
       <!-- 3 Featured Projects on Main Page -->
       <div class="featured-projects-grid">
         <!-- Project 1 -->
-        <div class="project-card" onclick="openProjectModal('omniflow')">
+        <div class="project-card story-reveal reveal-left reveal-delay-1" onclick="openProjectModal('omniflow')">
           <div>
             <div class="project-card-top">
               <span class="project-category-badge">AI Automation</span>
@@ -3020,7 +2758,7 @@
         </div>
 
         <!-- Project 2 -->
-        <div class="project-card" onclick="openProjectModal('datapulse')">
+        <div class="project-card story-reveal reveal-center reveal-delay-2" onclick="openProjectModal('datapulse')">
           <div>
             <div class="project-card-top">
               <span class="project-category-badge">Business Intelligence</span>
@@ -3053,7 +2791,7 @@
         </div>
 
         <!-- Project 3 -->
-        <div class="project-card" onclick="openProjectModal('nexusops')">
+        <div class="project-card story-reveal reveal-right reveal-delay-3" onclick="openProjectModal('nexusops')">
           <div>
             <div class="project-card-top">
               <span class="project-category-badge">Agile & BA Systems</span>
@@ -3087,7 +2825,7 @@
       </div>
 
       <!-- Bottom-right "See All Projects ->" Link -->
-      <div class="projects-footer-row">
+      <div class="projects-footer-row story-reveal reveal-up reveal-delay-4">
         <a href="projects.html" class="btn-all-projects">
           <span>See All Projects</span>
           <span class="btn-arrow-circle">→</span>
@@ -3097,7 +2835,7 @@
 
     <!-- Experience Section -->
     <section class="experience-section" id="experience">
-      <div class="experience-header">
+      <div class="experience-header story-reveal reveal-up">
         <div class="section-badge">
           <span class="badge-dot"></span>
           EXPERIENCE
@@ -3109,7 +2847,7 @@
       <!-- 3 Experience Cards on Main Page -->
       <div class="featured-experience-grid">
         <!-- CARD 01 — MindGenix -->
-        <div class="experience-card" onclick="openExperienceModal('mindgenix')">
+        <div class="experience-card story-reveal reveal-left reveal-delay-1" onclick="openExperienceModal('mindgenix')">
           <div>
             <div class="experience-card-top">
               <span class="experience-type-badge">Internship</span>
@@ -3138,7 +2876,7 @@
         </div>
 
         <!-- CARD 02 — Altruisty -->
-        <div class="experience-card" onclick="openExperienceModal('altruisty')">
+        <div class="experience-card story-reveal reveal-center reveal-delay-2" onclick="openExperienceModal('altruisty')">
           <div>
             <div class="experience-card-top">
               <span class="experience-type-badge">Internship</span>
@@ -3167,7 +2905,7 @@
         </div>
 
         <!-- CARD 03 — GGS Law Associates -->
-        <div class="experience-card" onclick="openExperienceModal('ggslaw')">
+        <div class="experience-card story-reveal reveal-right reveal-delay-3" onclick="openExperienceModal('ggslaw')">
           <div>
             <div class="experience-card-top">
               <span class="experience-type-badge">Freelance</span>
@@ -3199,7 +2937,7 @@
       </div>
 
       <!-- Bottom-right "See All Experience ->" Link -->
-      <div class="experience-footer-row">
+      <div class="experience-footer-row story-reveal reveal-up reveal-delay-4">
         <a href="experience.html" class="btn-all-experience">
           <span>See All Experience</span>
           <span class="btn-arrow-circle">→</span>
@@ -3462,261 +3200,129 @@
       </div>
     </section>
 
-    <!-- Stats Section - 100% Transparent, No background visual -->
-    <section class="stats-section" id="stats">
-      <div class="stats-top-row">
-        <span class="stats-top-label">As of Today</span>
-        <span class="stats-top-label">Verified Industry Metrics</span>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number">65%</div>
-          <p class="stat-desc">Projected conversion rate uplift & user engagement growth achieved through strategic product redesigns.</p>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">$30<span class="stat-unit">B+</span></div>
-          <p class="stat-desc">Cumulative market valuation & value created across client brands, SaaS ecosystems, and digital platforms.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Studio / Person Feature Section - Matching Target Image 2 Exactly -->
-    <section class="studio-feature-section" id="studio">
-      <div class="studio-section-wrap">
-        <!-- Top Right Bio -->
-        <div class="studio-bio-top-right">
-          <span class="studio-since">SINCE 2014</span>
-          <p class="studio-bio-desc">Folioblox is a creative studio building scalable websites and digital experiences for modern brands.</p>
-        </div>
-
-        <!-- The Giant Text in 2 Lines -->
-        <div class="studio-big-text-center">
-          <span class="studio-big-line">GLOBAL</span>
-          <span class="studio-big-line">STUDIO</span>
-        </div>
-
-        <!-- The Centered Image Card Overlaid on Top -->
-        <div class="studio-floating-center-card">
-          <div class="card-pill-tag tag-top">
-            <span class="tag-plus">+</span> Branding
-          </div>
-          <div class="card-inner-frame">
-            <img src="assets/projects/cyber_portrait.jpg" alt="Creative Studio Feature">
-          </div>
-          <div class="card-pill-tag tag-bottom">
-            <span class="tag-plus">+</span> UI/UX Design
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact / Scale Section - 100% Transparent, No background visual -->
+        <!-- Contact Section -->
     <section class="contact-section" id="contact">
       <div class="contact-header">
-        <div class="contact-title-wrap">
-          <h2 class="contact-big-title">
-            READY TO<br>
-            GROW
-          </h2>
-          <div class="contact-sub-title-wrap">
-            <div class="lets-talk-badge">
-              <span class="badge-title">LET'S TALK</span>
-              <p class="badge-desc">Drop your contact & details and our team will get back to you.</p>
-            </div>
-            <h2 class="contact-big-title-right">& SCALE YOUR<br>COMPANY?</h2>
-          </div>
+        <div class="section-badge">
+          <span class="badge-dot"></span>
+          CONTACT
         </div>
+        <h2 class="contact-heading">Let's Connect &amp; Build Something <span class="accent-text">Reliable.</span></h2>
+        <p class="contact-desc">Open for engineering collaborations, cloud systems development, technical consulting, and innovative product architecture. Feel free to reach out directly through any of the channels below.</p>
       </div>
 
-      <!-- Direct Contact Channels (Email, LinkedIn, GitHub) -->
-      <div class="contact-channels-grid">
-        <!-- Email -->
-        <a href="mailto:kabilanananthi@gmail.com" class="contact-channel-card" title="Send email to kabilanananthi@gmail.com">
-          <div class="contact-channel-icon" aria-hidden="true">
+      <div class="contact-cards-grid">
+        <!-- 1. Email Card -->
+        <a href="mailto:kabilanananthi@gmail.com" class="contact-card" title="Send email to kabilanananthi@gmail.com">
+          <div class="contact-card-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
           </div>
-          <div class="contact-channel-info">
-            <span class="contact-channel-label">Direct Email</span>
-            <span class="contact-channel-value">kabilanananthi@gmail.com</span>
+          <div class="contact-card-content">
+            <span class="contact-card-label">EMAIL</span>
+            <span class="contact-card-value">kabilanananthi@gmail.com</span>
           </div>
-          <span class="contact-channel-arrow" aria-hidden="true">↗</span>
+          <span class="contact-card-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/kabilan-g-876802314" target="_blank" rel="noopener noreferrer" class="contact-channel-card" title="View Kabilan's LinkedIn profile">
-          <div class="contact-channel-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <!-- 2. LinkedIn Card -->
+        <a href="https://www.linkedin.com/in/kabilan-g-876802314" target="_blank" rel="noopener noreferrer" class="contact-card" title="Connect with Kabilan on LinkedIn">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.07v8.37h2.78z"/>
             </svg>
           </div>
-          <div class="contact-channel-info">
-            <span class="contact-channel-label">LinkedIn</span>
-            <span class="contact-channel-value">linkedin.com/in/kabilan-g-876802314</span>
+          <div class="contact-card-content">
+            <span class="contact-card-label">LINKEDIN</span>
+            <span class="contact-card-value">kabilan-g-876802314</span>
           </div>
-          <span class="contact-channel-arrow" aria-hidden="true">↗</span>
+          <span class="contact-card-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <!-- GitHub -->
-        <a href="https://github.com/Kabilan9111" target="_blank" rel="noopener noreferrer" class="contact-channel-card" title="View Kabilan's GitHub profile">
-          <div class="contact-channel-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <!-- 3. GitHub Card -->
+        <a href="https://github.com/Kabilan9111" target="_blank" rel="noopener noreferrer" class="contact-card" title="Explore Kabilan's GitHub repositories">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
           </div>
-          <div class="contact-channel-info">
-            <span class="contact-channel-label">GitHub</span>
-            <span class="contact-channel-value">github.com/Kabilan9111</span>
+          <div class="contact-card-content">
+            <span class="contact-card-label">GITHUB</span>
+            <span class="contact-card-value">github.com/Kabilan9111</span>
           </div>
-          <span class="contact-channel-arrow" aria-hidden="true">↗</span>
+          <span class="contact-card-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
-
-      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been submitted.');">
-        <div class="form-grid">
-          <!-- Field 1 -->
-          <div class="form-group">
-            <label class="form-label">YOUR NAME*</label>
-            <input type="text" class="form-input" placeholder="John Maddison" required>
-          </div>
-
-          <!-- Field 2 -->
-          <div class="form-group">
-            <label class="form-label">YOUR NUMBER*</label>
-            <input type="tel" class="form-input" placeholder="+4 (094) 123 4567" required>
-          </div>
-
-          <!-- Field 3 -->
-          <div class="form-group">
-            <label class="form-label">YOUR EMAIL*</label>
-            <input type="email" class="form-input" placeholder="johnmaddison@gmail.com" required>
-          </div>
-
-          <!-- Field 4 -->
-          <div class="form-group">
-            <label class="form-label">HOW LONG HAVE YOU BEEN IN BUSINESS?</label>
-            <div class="select-wrapper">
-              <select class="form-select">
-                <option value="0-1">0-1 year</option>
-                <option value="1-3">1-3 years</option>
-                <option value="3-5">3-5 years</option>
-                <option value="5+">5+ years</option>
-              </select>
-              <span class="select-arrow">▾</span>
-            </div>
-          </div>
-
-          <!-- Field 5 -->
-          <div class="form-group">
-            <label class="form-label">WHAT'S YOUR BIGGEST CHALLENGE IN SCALING RIGHT NOW?</label>
-            <div class="select-wrapper">
-              <select class="form-select">
-                <option value="leads">Need more high quality leads</option>
-                <option value="branding">Brand identity & positioning</option>
-                <option value="product">Product & UI/UX Design</option>
-                <option value="scaling">Operations & team scaling</option>
-              </select>
-              <span class="select-arrow">▾</span>
-            </div>
-          </div>
-
-          <!-- Field 6 -->
-          <div class="form-group">
-            <label class="form-label">HOW MUCH DO YOU SPEND ON MARKETING EACH MONTH?</label>
-            <div class="select-wrapper">
-              <select class="form-select">
-                <option value="1-5k">$1,000 - $5,000</option>
-                <option value="5-10k">$5,000 - $10,000</option>
-                <option value="10-25k">$10,000 - $25,000</option>
-                <option value="25k+">$25,000+</option>
-              </select>
-              <span class="select-arrow">▾</span>
-            </div>
-          </div>
-
-          <!-- Field 7 -->
-          <div class="form-group">
-            <label class="form-label">WHAT'S YOUR ESTIMATED ANNUAL REVENUE?</label>
-            <div class="select-wrapper">
-              <select class="form-select">
-                <option value="100-500k">$100k - $500k</option>
-                <option value="500k-1m">$500k - $1M</option>
-                <option value="1m-5m">$1M - $5M</option>
-                <option value="5m+">$5M+</option>
-              </select>
-              <span class="select-arrow">▾</span>
-            </div>
-          </div>
-
-          <!-- Field 8 -->
-          <div class="form-group">
-            <label class="form-label">ARE YOU RUNNING PAID ADS RIGHT NOW?</label>
-            <div class="select-wrapper">
-              <select class="form-select">
-                <option value="no">No</option>
-                <option value="yes">Yes</option>
-                <option value="planning">Planning to start soon</option>
-              </select>
-              <span class="select-arrow">▾</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-submit-wrap">
-          <button type="submit" class="btn-orange-pill btn-submit">
-            Submit Application
-            <span class="circle-arrow">→</span>
-          </button>
-        </div>
-      </form>
     </section>
 
-    <!-- Footer - 4 Column Layout Matching Target Image 3 -->
+    <!-- Professional 3-Column Footer -->
     <footer class="site-footer">
-      <div class="footer-top-grid">
-        <!-- Col 1: Brand & Tagline -->
-        <div class="footer-col footer-col-brand">
-          <h3 class="footer-brand-title">Folioblox</h3>
-          <p class="footer-tagline">Crafting digital products that inspire, connect, and scale modern businesses.</p>
+      <div class="footer-container">
+        <div class="footer-columns-grid">
+          <!-- COLUMN 1: BRAND -->
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand-header">
+              <span class="footer-brand-logo-dot"></span>
+              <span class="footer-brand-name">Kabilan G</span>
+              <span class="footer-brand-badge">PORTFOLIO</span>
+            </div>
+            <p class="footer-brand-desc">
+              Technology consultant and software engineer building cloud platforms, scalable systems and dependable digital products.
+            </p>
+            <div class="footer-social-links">
+              <a href="https://github.com/Kabilan9111" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="GitHub Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/kabilan-g-876802314" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.07v8.37h2.78z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: NAVIGATION -->
+          <div class="footer-col footer-col-nav">
+            <h4 class="footer-col-title">NAVIGATION</h4>
+            <ul class="footer-links-list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#expertise">Areas of Expertise</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#certifications">Certifications</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- COLUMN 3: CONTACT -->
+          <div class="footer-col footer-col-contact">
+            <h4 class="footer-col-title">CONTACT</h4>
+            <ul class="footer-links-list">
+              <li><a href="mailto:kabilanananthi@gmail.com" class="footer-contact-link">kabilanananthi@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/kabilan-g-876802314" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com/Kabilan9111" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="#contact" class="footer-start-project-link">Start a project &rarr;</a></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Col 2: Navigation -->
-        <div class="footer-col">
-          <span class="footer-col-heading">NAVIGATION</span>
-          <ul class="footer-link-list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#workflow">Workflow</a></li>
-          </ul>
+        <!-- Divider Line -->
+        <div class="footer-divider-line"></div>
+
+        <!-- Footer Bottom Copyright Row -->
+        <div class="footer-bottom-row">
+          <span class="footer-copyright-text">&copy; 2026 Kabilan G. All rights reserved.</span>
+          <a href="#home" class="footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <span>Back to top</span>
+            <span class="arrow-up">&uarr;</span>
+          </a>
         </div>
-
-        <!-- Col 3: Social -->
-        <div class="footer-col">
-          <span class="footer-col-heading">SOCIAL</span>
-          <ul class="footer-link-list">
-            <li><a href="https://www.linkedin.com/in/kabilan-g-876802314" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://github.com/Kabilan9111" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Direct -->
-        <div class="footer-col footer-col-direct">
-          <span class="footer-col-heading">DIRECT</span>
-          <a href="mailto:kabilanananthi@gmail.com" class="footer-direct-email">kabilanananthi@gmail.com</a>
-          <span class="footer-direct-location">New York, NY</span>
-        </div>
-      </div>
-
-      <!-- Divider Line -->
-      <div class="footer-divider-line"></div>
-
-      <!-- Bottom Row -->
-      <div class="footer-bottom-row">
-        <span class="footer-copyright-text">© 2026 Folioblox. All rights reserved.</span>
-        <a href="#home" class="footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top ↑</a>
       </div>
     </footer>
   </div>
@@ -4507,7 +4113,33 @@
       }
     }
 
-    // Keyboard navigation (ESC closes any modal)
+
+    /* Scroll-Triggered Storytelling Animation for Expertise, Projects & Experience */
+    (function initStorytellingScroll() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealElements = document.querySelectorAll('#expertise .story-reveal, #projects .story-reveal, #experience .story-reveal');
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealElements.forEach(el => el.classList.add('is-revealed'));
+        return;
+      }
+
+      const storyObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => storyObserver.observe(el));
+    })();
+
+        // Keyboard navigation (ESC closes any modal)
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         closeCertModal();
