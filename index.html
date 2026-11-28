@@ -1678,127 +1678,484 @@
       box-shadow: 0 0 16px rgba(255, 87, 34, 0.7);
     }
 
-    /* Color Palette Section - 100% Transparent */
-    section.palette-section {
+    /* Certifications Section - Matching Portfolio Glassmorphism */
+    section.certifications-section {
       max-width: 1440px;
-      margin: 100px auto 140px;
-      padding: 40px 48px;
+      margin: 80px auto 140px;
+      padding: 60px 48px;
+      position: relative;
+      background: transparent;
+    }
+
+    .certifications-header {
+      max-width: 860px;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    .certifications-title {
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -1.2px;
+      color: #ffffff;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .certifications-subtitle {
+      font-size: clamp(16px, 1.4vw, 18px);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 740px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+        /* Organization Logo Marquee - Clean Floating Brand Logos */
+    .marquee-container {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      margin-bottom: 56px;
+      padding: 24px 0;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 72px;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       background: transparent;
       border: none;
-      position: relative;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      white-space: nowrap;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      opacity: 0.88;
     }
 
-    .palette-title {
-      font-size: clamp(34px, 4vw, 52px);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      color: #ffffff;
-      max-width: 860px;
-      margin-bottom: 70px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    .marquee-item:hover {
+      opacity: 1;
+      transform: scale(1.06);
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
-    /* Color Wheel & Floating Cards Grid */
-    .palette-showcase {
-      display: grid;
-      grid-template-columns: 1fr 360px 1fr;
+    .marquee-logo-icon {
+      display: flex;
       align-items: center;
-      gap: 40px;
-      position: relative;
-      margin-top: 40px;
-    }
-
-    .palette-col-left,
-    .palette-col-right {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
-    }
-
-    .palette-wheel-wrap {
-      display: flex;
       justify-content: center;
-      align-items: center;
-      position: relative;
+      height: 42px;
     }
 
-    .palette-wheel-svg {
-      width: 280px;
-      height: 280px;
-      filter: drop-shadow(0 0 24px rgba(79, 139, 249, 0.25));
+    @media (max-width: 720px) {
+      .marquee-track {
+        gap: 48px;
+      }
+      .marquee-logo-icon {
+        height: 34px;
+      }
+      .marquee-logo-icon svg {
+        height: 34px;
+      }
     }
 
-    .palette-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 20px 22px;
+    @media (max-width: 720px) {
+      section.certifications-section {
+        padding: 40px 24px;
+        margin: 40px auto 80px;
+      }
+      .featured-cert-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Glassmorphism Certification Card */
+    .cert-card {
+      background: rgba(16, 16, 22, 0.22);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 380px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    .palette-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.3);
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
     }
 
-    .palette-card-top {
+    .cert-card:hover {
+      transform: translateY(-8px);
+      background: rgba(24, 24, 32, 0.35);
+      border-color: rgba(255, 87, 34, 0.4);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 87, 34, 0.2);
+    }
+
+    .cert-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 20px;
     }
 
-    .card-color-title {
-      font-size: 15px;
+    .cert-org-badge {
+      font-size: 11px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--accent);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(255, 87, 34, 0.1);
+      border: 1px solid rgba(255, 87, 34, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .cert-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      color: var(--accent);
+      transition: all 0.3s ease;
     }
 
-    .color-swatch-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .card-close-x {
-      color: rgba(255, 255, 255, 0.4);
-      font-size: 13px;
-    }
-
-    .card-color-desc {
-      font-size: 12px;
-      color: var(--text-dim);
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    .color-code-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      font-family: inherit;
-    }
-
-    .color-code-table tr {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .color-code-table td {
-      padding: 6px 0;
-      color: var(--text-muted);
-    }
-
-    .color-code-table td:last-child {
-      text-align: right;
+    .cert-card:hover .cert-badge-icon {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: rgba(255, 87, 34, 0.45);
       color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.3);
+    }
+
+    .cert-card-body {
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .cert-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .cert-desc {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 18px;
+    }
+
+    .cert-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .cert-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cert-card:hover .cert-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* Two Functional Buttons on Every Card */
+    .cert-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-cert-see-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s ease;
+    }
+
+    .btn-cert-see-more .arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 87, 34, 0.12);
+      border: 1px solid rgba(255, 87, 34, 0.25);
+      color: var(--accent);
+      transition: all 0.25s ease;
+    }
+
+    .btn-cert-see-more:hover {
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .btn-cert-see-more:hover .arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
+    }
+
+    .btn-view-certificate {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px 14px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-view-certificate:hover {
+      background: rgba(255, 87, 34, 0.2);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 87, 34, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Bottom-Right "View All Certifications ->" Link */
+    .certifications-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .btn-all-certifications {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 10px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-all-certifications .btn-arrow-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 10px rgba(255, 87, 34, 0.4);
+    }
+
+    .btn-all-certifications:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 87, 34, 0.45);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 87, 34, 0.2);
+    }
+
+    .btn-all-certifications:hover .btn-arrow-circle {
+      transform: translateX(3px);
+      box-shadow: 0 0 16px rgba(255, 87, 34, 0.7);
+    }
+
+    /* Certificate Viewer Modal */
+    .cert-viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cert-viewer-modal.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cert-viewer-window {
+      position: relative;
+      background: rgba(14, 14, 20, 0.96);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      max-width: 960px;
+      width: 100%;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9), 0 0 36px rgba(255, 87, 34, 0.16);
+      overflow: hidden;
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cert-viewer-modal.is-active .cert-viewer-window {
+      transform: scale(1) translateY(0);
+    }
+
+    .cert-viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cert-viewer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cert-viewer-org {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .cert-viewer-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .cert-viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-open-gdrive {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 16px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 14px rgba(255, 87, 34, 0.4);
+    }
+
+    .btn-open-gdrive:hover {
+      background: #ff6b3d;
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(255, 87, 34, 0.6);
+    }
+
+    .cert-viewer-body {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      position: relative;
+    }
+
+    .cert-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0d0e12;
     }
 
     /* Stats Section - 100% Transparent, No background visual */
@@ -2729,103 +3086,259 @@
         </a>
       </div>
     </section>
-    <section class="palette-section" id="palette">
+        <!-- Certifications Section - Replaced Color Palette -->
+    <section class="certifications-section" id="certifications">
+      <a id="palette" style="position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none;" aria-hidden="true"></a>
       <div class="section-badge">
         <span class="badge-dot"></span>
-        COLOR PALETTE
+        CERTIFICATIONS
       </div>
-      <h2 class="palette-title">The palette supports focus, premium feel and the idea of an intelligent AI-powered workspace.</h2>
+      <div class="certifications-header">
+        <h2 class="certifications-title">Recognized Credentials &amp; Professional Excellence.</h2>
+        <p class="certifications-subtitle">Continuous professional development across cloud architecture, enterprise systems, data science, agile project management, and AI infrastructure.</p>
+      </div>
 
-      <div class="palette-showcase">
-        <!-- Left Cards -->
-        <div class="palette-col-left">
-          <!-- Card 1: Dark Accent -->
-          <div class="palette-card">
-            <div class="palette-card-top">
-              <div class="card-color-title">
-                <span class="color-swatch-dot" style="background: #1a1d24; border: 1px solid rgba(255,255,255,0.2);"></span>
-                Dark Accent
-              </div>
-              <span class="card-close-x">✕</span>
+      <!-- Organization Logo Marquee: 6 Organizations ONLY (Deloitte, AWS, Cisco, ScrumStudy, WorldQuant University, MongoDB) -->
+      <div class="marquee-container" aria-label="Issuing Organizations">
+        <div class="marquee-track">
+          <!-- Track Set 1 -->
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 160 38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deloitte">
+    <text x="0" y="28" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8">Deloitte</text>
+    <circle cx="127" cy="26.5" r="4.5" fill="#86BC25"/>
+  </svg>
             </div>
-            <p class="card-color-desc">Secondary surface panels and card containers to establish ambient UI depth.</p>
-            <table class="color-code-table">
-              <tr><td>HEX</td><td>#1A1D24</td><td>100%</td></tr>
-              <tr><td>RGB</td><td>26, 29, 36</td><td>100%</td></tr>
-            </table>
           </div>
-
-          <!-- Card 2: Electric Accent -->
-          <div class="palette-card">
-            <div class="palette-card-top">
-              <div class="card-color-title">
-                <span class="color-swatch-dot" style="background: #4f8bf9; box-shadow: 0 0 8px #4f8bf9;"></span>
-                Electric Blue
-              </div>
-              <span class="card-close-x">✕</span>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 95 44" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS">
+    <text x="2" y="27" fill="#ffffff" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-weight="900" font-size="30" letter-spacing="-1">aws</text>
+    <path d="M6 35 C 22 43, 50 43, 68 32.5" stroke="#FF9900" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M66 29.5 L 72 33 L 70 39.5 Z" fill="#FF9900"/>
+  </svg>
             </div>
-            <p class="card-color-desc">High-frequency focal point for interactive buttons, badges, and focus rings.</p>
-            <table class="color-code-table">
-              <tr><td>HEX</td><td>#4F8BF9</td><td>100%</td></tr>
-              <tr><td>RGB</td><td>79, 139, 249</td><td>100%</td></tr>
-            </table>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 155 40" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cisco">
+    <g fill="#049FD9">
+      <rect x="0" y="19" width="3.5" height="13" rx="1.75"/>
+      <rect x="7" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="14" y="3" width="3.5" height="29" rx="1.75"/>
+      <rect x="21" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="28" y="19" width="3.5" height="13" rx="1.75"/>
+      <rect x="35" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="42" y="3" width="3.5" height="29" rx="1.75"/>
+      <rect x="49" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="56" y="19" width="3.5" height="13" rx="1.75"/>
+    </g>
+    <text x="70" y="28" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="1">CISCO</text>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 190 40" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScrumStudy">
+    <g transform="translate(2, 4)">
+      <circle cx="16" cy="16" r="14" stroke="#FF5722" stroke-width="3" stroke-dasharray="22 6"/>
+      <path d="M16 8v8l5 4" stroke="#FF5722" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="26,10 32,8 28,14" fill="#FF5722"/>
+    </g>
+    <text x="44" y="27" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="23" letter-spacing="0.2">SCRUM<tspan fill="#FF5722" font-weight="700">study</tspan></text>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 240 40" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WorldQuant University">
+    <g transform="translate(0, 4)">
+      <path d="M5 2h22v16c0 8.5-11 14-11 14S5 26.5 5 18V2z" fill="none" stroke="#2B7FFF" stroke-width="2.8"/>
+      <path d="M11 9l5 13 5-13" stroke="#FF5722" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="14" r="2" fill="#2B7FFF"/>
+    </g>
+    <text x="38" y="23" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="19" letter-spacing="0.2">WorldQuant</text>
+    <text x="38" y="34" fill="rgba(255,255,255,0.7)" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="600" font-size="11" letter-spacing="1.8">UNIVERSITY</text>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 170 42" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MongoDB">
+    <g transform="translate(2, 2)">
+      <path d="M17 2C17 2 6 10.5 6 20C6 27 11.5 32.5 17 36C22.5 32.5 28 27 28 20C28 10.5 17 2 17 2Z" fill="#00ED64"/>
+      <path d="M17 2.8V34.5C17 34.5 16 33.2 13.5 31.5C9.5 28 9.5 21 17 2.8Z" fill="#00684A"/>
+    </g>
+    <text x="38" y="27" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.2">mongo<tspan font-weight="500">DB</tspan></text>
+  </svg>
+            </div>
+          </div>
+          <!-- Track Set 2 for Seamless Infinite Scroll -->
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 160 38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deloitte">
+    <text x="0" y="28" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8">Deloitte</text>
+    <circle cx="127" cy="26.5" r="4.5" fill="#86BC25"/>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 95 44" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS">
+    <text x="2" y="27" fill="#ffffff" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-weight="900" font-size="30" letter-spacing="-1">aws</text>
+    <path d="M6 35 C 22 43, 50 43, 68 32.5" stroke="#FF9900" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M66 29.5 L 72 33 L 70 39.5 Z" fill="#FF9900"/>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 155 40" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cisco">
+    <g fill="#049FD9">
+      <rect x="0" y="19" width="3.5" height="13" rx="1.75"/>
+      <rect x="7" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="14" y="3" width="3.5" height="29" rx="1.75"/>
+      <rect x="21" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="28" y="19" width="3.5" height="13" rx="1.75"/>
+      <rect x="35" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="42" y="3" width="3.5" height="29" rx="1.75"/>
+      <rect x="49" y="11" width="3.5" height="21" rx="1.75"/>
+      <rect x="56" y="19" width="3.5" height="13" rx="1.75"/>
+    </g>
+    <text x="70" y="28" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="1">CISCO</text>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 190 40" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScrumStudy">
+    <g transform="translate(2, 4)">
+      <circle cx="16" cy="16" r="14" stroke="#FF5722" stroke-width="3" stroke-dasharray="22 6"/>
+      <path d="M16 8v8l5 4" stroke="#FF5722" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="26,10 32,8 28,14" fill="#FF5722"/>
+    </g>
+    <text x="44" y="27" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="23" letter-spacing="0.2">SCRUM<tspan fill="#FF5722" font-weight="700">study</tspan></text>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 240 40" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WorldQuant University">
+    <g transform="translate(0, 4)">
+      <path d="M5 2h22v16c0 8.5-11 14-11 14S5 26.5 5 18V2z" fill="none" stroke="#2B7FFF" stroke-width="2.8"/>
+      <path d="M11 9l5 13 5-13" stroke="#FF5722" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="14" r="2" fill="#2B7FFF"/>
+    </g>
+    <text x="38" y="23" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="19" letter-spacing="0.2">WorldQuant</text>
+    <text x="38" y="34" fill="rgba(255,255,255,0.7)" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="600" font-size="11" letter-spacing="1.8">UNIVERSITY</text>
+  </svg>
+            </div>
+          </div>
+          <div class="marquee-item">
+            <div class="marquee-logo-icon">
+              <svg viewBox="0 0 170 42" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MongoDB">
+    <g transform="translate(2, 2)">
+      <path d="M17 2C17 2 6 10.5 6 20C6 27 11.5 32.5 17 36C22.5 32.5 28 27 28 20C28 10.5 17 2 17 2Z" fill="#00ED64"/>
+      <path d="M17 2.8V34.5C17 34.5 16 33.2 13.5 31.5C9.5 28 9.5 21 17 2.8Z" fill="#00684A"/>
+    </g>
+    <text x="38" y="27" fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.2">mongo<tspan font-weight="500">DB</tspan></text>
+  </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Certifications Grid (Top 3) -->
+      <div class="featured-cert-grid">
+
+        <!-- Card 1: CCNA: Introduction to Networks -->
+        <div class="cert-card" data-cert-id="ccna">
+          <div class="cert-card-top">
+            <span class="cert-org-badge">CISCO NETWORKING ACADEMY</span>
+            <div class="cert-badge-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            </div>
+          </div>
+          <div class="cert-card-body">
+            <h3 class="cert-title">CCNA: Introduction to Networks</h3>
+            <p class="cert-desc">Fundamental networking concepts, architectures, media, IP addressing, and packet routing protocols across enterprise LAN/WAN environments.</p>
+            <div class="cert-tags">
+              <span class="cert-tag">Computer Networks</span><span class="cert-tag">IPv4 & IPv6 Subnetting</span><span class="cert-tag">Cisco IOS CLI</span><span class="cert-tag">Routing & Switching</span><span class="cert-tag">Network Security</span>
+            </div>
+          </div>
+          <div class="cert-card-actions">
+            <button class="btn-cert-see-more" onclick="openCertModal('ccna')">
+              <span>See More</span>
+              <span class="arrow">→</span>
+            </button>
+            <a href="https://drive.google.com/file/d/1gM6yEw7PGe8qeKwAayykSdI4I8etRNtb/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-view-certificate" onclick="openCertViewer('ccna', event)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>View Certificate</span>
+            </a>
           </div>
         </div>
 
-        <!-- Center Wheel Segment SVG -->
-        <div class="palette-wheel-wrap">
-          <svg class="palette-wheel-svg" viewBox="0 0 200 200">
-            <!-- Background track ring -->
-            <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="14"/>
-            <!-- Dark segment -->
-            <circle cx="100" cy="100" r="74" fill="none" stroke="#1a1d24" stroke-width="14" stroke-dasharray="80 380" stroke-dashoffset="0"/>
-            <!-- Slate segment -->
-            <circle cx="100" cy="100" r="74" fill="none" stroke="#252b36" stroke-width="14" stroke-dasharray="90 370" stroke-dashoffset="-90"/>
-            <!-- Soft White segment -->
-            <circle cx="100" cy="100" r="74" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-dasharray="100 360" stroke-dashoffset="-190"/>
-            <!-- Electric Blue segment -->
-            <circle cx="100" cy="100" r="74" fill="none" stroke="#4f8bf9" stroke-width="14" stroke-dasharray="70 390" stroke-dashoffset="-300"/>
-            <!-- Active White indicator orb -->
-            <circle cx="152" cy="48" r="7" fill="#ffffff" filter="drop-shadow(0 0 8px #ffffff)"/>
-            <!-- Active Blue indicator orb -->
-            <circle cx="85" cy="173" r="6" fill="#4f8bf9" filter="drop-shadow(0 0 8px #4f8bf9)"/>
-          </svg>
-        </div>
-
-        <!-- Right Cards -->
-        <div class="palette-col-right">
-          <!-- Card 3: Soft White -->
-          <div class="palette-card">
-            <div class="palette-card-top">
-              <div class="card-color-title">
-                <span class="color-swatch-dot" style="background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.8);"></span>
-                Soft White
-              </div>
-              <span class="card-close-x">✕</span>
+        <!-- Card 2: AWS Cloud Practitioner Essentials -->
+        <div class="cert-card" data-cert-id="aws-cloud">
+          <div class="cert-card-top">
+            <span class="cert-org-badge">AMAZON WEB SERVICES</span>
+            <div class="cert-badge-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
             </div>
-            <p class="card-color-desc">Used for text and primary interface elements for maximum readability and focus.</p>
-            <table class="color-code-table">
-              <tr><td>HEX</td><td>#FFFFFF</td><td>100%</td></tr>
-              <tr><td>RGB</td><td>255, 255, 255</td><td>100%</td></tr>
-            </table>
           </div>
-
-          <!-- Card 4: Deep Background -->
-          <div class="palette-card">
-            <div class="palette-card-top">
-              <div class="card-color-title">
-                <span class="color-swatch-dot" style="background: #090a0d; border: 1px solid rgba(255,255,255,0.2);"></span>
-                Deep Canvas
-              </div>
-              <span class="card-close-x">✕</span>
+          <div class="cert-card-body">
+            <h3 class="cert-title">AWS Cloud Practitioner Essentials</h3>
+            <p class="cert-desc">Fundamental AWS cloud architecture, compute and storage services, global infrastructure, IAM governance, and security models.</p>
+            <div class="cert-tags">
+              <span class="cert-tag">Cloud Architecture</span><span class="cert-tag">AWS IAM</span><span class="cert-tag">Compute (EC2/Lambda)</span><span class="cert-tag">Storage (S3)</span><span class="cert-tag">VPC Networking</span><span class="cert-tag">Well-Architected Framework</span>
             </div>
-            <p class="card-color-desc">Foundation for the dark mode canvas to create depth and contrast for glowing accents.</p>
-            <table class="color-code-table">
-              <tr><td>HEX</td><td>#090A0D</td><td>100%</td></tr>
-              <tr><td>RGB</td><td>9, 10, 13</td><td>100%</td></tr>
-            </table>
+          </div>
+          <div class="cert-card-actions">
+            <button class="btn-cert-see-more" onclick="openCertModal('aws-cloud')">
+              <span>See More</span>
+              <span class="arrow">→</span>
+            </button>
+            <a href="https://drive.google.com/file/d/1_AHLZyRU-ovmtS0nuqzNrLeShsSbJD4i/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-view-certificate" onclick="openCertViewer('aws-cloud', event)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>View Certificate</span>
+            </a>
           </div>
         </div>
+
+        <!-- Card 3: Deloitte – Technology Job Simulation -->
+        <div class="cert-card" data-cert-id="deloitte-tech">
+          <div class="cert-card-top">
+            <span class="cert-org-badge">DELOITTE & FORAGE</span>
+            <div class="cert-badge-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+          </div>
+          <div class="cert-card-body">
+            <h3 class="cert-title">Deloitte – Technology Job Simulation</h3>
+            <p class="cert-desc">Practical technology consulting simulation analyzing client business problems, architecting scalable software, and designing cloud solutions.</p>
+            <div class="cert-tags">
+              <span class="cert-tag">Software Engineering</span><span class="cert-tag">Enterprise Consulting</span><span class="cert-tag">System Architecture</span><span class="cert-tag">Business Requirements</span><span class="cert-tag">Data Analysis</span>
+            </div>
+          </div>
+          <div class="cert-card-actions">
+            <button class="btn-cert-see-more" onclick="openCertModal('deloitte-tech')">
+              <span>See More</span>
+              <span class="arrow">→</span>
+            </button>
+            <a href="https://drive.google.com/file/d/1Oe_y92_bpvdiuquAr-ZyRkVpDj22dgae/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-view-certificate" onclick="openCertViewer('deloitte-tech', event)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>View Certificate</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- View All Certifications Button -->
+      <div class="certifications-footer-row">
+        <a href="certifications.html" class="btn-all-certifications">
+          <span>View All Certifications</span>
+          <span class="btn-arrow-circle">→</span>
+        </a>
       </div>
     </section>
 
@@ -3457,7 +3970,389 @@
         document.body.style.overflow = '';
       }
     }
-  </script>
+
+    /* Certifications System & Interactive Modals */
+    const CERTIFICATIONS_DATA = [
+  {
+    "id": "ccna",
+    "order": 1,
+    "title": "CCNA: Introduction to Networks",
+    "org": "Cisco",
+    "orgBadge": "CISCO NETWORKING ACADEMY",
+    "featured": true,
+    "desc": "Fundamental networking concepts, architectures, media, IP addressing, and packet routing protocols across enterprise LAN/WAN environments.",
+    "tags": [
+      "Computer Networks",
+      "IPv4 & IPv6 Subnetting",
+      "Cisco IOS CLI",
+      "Routing & Switching",
+      "Network Security"
+    ],
+    "overview": "The CCNA: Introduction to Networks credential validates comprehensive knowledge of fundamental network architectures, data encapsulation models, IP addressing schemes, Ethernet switching, and Cisco router/switch operating systems.",
+    "learned": "Deepened expertise in the OSI and TCP/IP protocol stacks, IPv4 and IPv6 subnetting with VLSM, ARP and ICMP operations, Ethernet switching principles, VLAN segmentation, and network layer routing protocols.",
+    "skills": [
+      "IPv4 / IPv6 Subnetting",
+      "Cisco IOS CLI Configuration",
+      "VLANs & Trunking",
+      "Static & Dynamic Routing",
+      "OSI / TCP/IP Models",
+      "Network Protocol Troubleshooting",
+      "Wireshark Packet Analysis"
+    ],
+    "practical": "Configured and tested multi-subnet network topologies in Cisco Packet Tracer, implemented VLAN segmentation with inter-VLAN routing, and diagnosed connectivity faults using command-line diagnostic tools.",
+    "driveUrl": "https://drive.google.com/file/d/1gM6yEw7PGe8qeKwAayykSdI4I8etRNtb/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1gM6yEw7PGe8qeKwAayykSdI4I8etRNtb/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect><rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect><line x1=\"6\" y1=\"6\" x2=\"6.01\" y2=\"6\"></line><line x1=\"6\" y1=\"18\" x2=\"6.01\" y2=\"18\"></line></svg>"
+  },
+  {
+    "id": "aws-cloud",
+    "order": 2,
+    "title": "AWS Cloud Practitioner Essentials",
+    "org": "AWS",
+    "orgBadge": "AMAZON WEB SERVICES",
+    "featured": true,
+    "desc": "Fundamental AWS cloud architecture, compute and storage services, global infrastructure, IAM governance, and security models.",
+    "tags": [
+      "Cloud Architecture",
+      "AWS IAM",
+      "Compute (EC2/Lambda)",
+      "Storage (S3)",
+      "VPC Networking",
+      "Well-Architected Framework"
+    ],
+    "overview": "The AWS Cloud Practitioner Essentials credential demonstrates foundational proficiency in AWS cloud concepts, core cloud services, architectural security best practices, and enterprise cloud migration strategies.",
+    "learned": "Gained comprehensive mastery of AWS global infrastructure, core compute services (Amazon EC2, AWS Lambda, ECS), multi-tier storage solutions (Amazon S3, EBS, EFS), VPC virtual networking, and the Shared Responsibility Security model.",
+    "skills": [
+      "AWS Cloud Architecture",
+      "Identity & Access Management (IAM)",
+      "Amazon EC2 & Elastic Load Balancing",
+      "Amazon S3 & Storage Tiers",
+      "Virtual Private Cloud (VPC)",
+      "AWS Well-Architected Framework",
+      "Cloud Cost Management"
+    ],
+    "practical": "Architected highly available cloud solutions mapping business workloads to AWS managed services, established least-privilege IAM access policies, and configured scalable serverless workflows.",
+    "driveUrl": "https://drive.google.com/file/d/1_AHLZyRU-ovmtS0nuqzNrLeShsSbJD4i/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1_AHLZyRU-ovmtS0nuqzNrLeShsSbJD4i/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"></path></svg>"
+  },
+  {
+    "id": "deloitte-tech",
+    "order": 3,
+    "title": "Deloitte – Technology Job Simulation",
+    "org": "Deloitte",
+    "orgBadge": "DELOITTE & FORAGE",
+    "featured": true,
+    "desc": "Practical technology consulting simulation analyzing client business problems, architecting scalable software, and designing cloud solutions.",
+    "tags": [
+      "Software Engineering",
+      "Enterprise Consulting",
+      "System Architecture",
+      "Business Requirements",
+      "Data Analysis"
+    ],
+    "overview": "The Deloitte Technology Job Simulation on Forage certifies completion of real-world enterprise technology consulting deliverables, solving complex business dilemmas with technical architecture and strategy.",
+    "learned": "Completed practical tasks analyzing client requirements, evaluating system architecture proposals, developing data validation procedures, and drafting executive recommendations for cloud transformation projects.",
+    "skills": [
+      "Enterprise Technology Consulting",
+      "Business & Technical Requirements",
+      "System Design & Analysis",
+      "Software Feasibility Assessment",
+      "Client Solution Roadmapping",
+      "Technical Proposal Writing"
+    ],
+    "practical": "Synthesized complex client business requirements into concrete architectural blueprints, created data validation strategies, and produced technical documentation for executive stakeholders.",
+    "driveUrl": "https://drive.google.com/file/d/1Oe_y92_bpvdiuquAr-ZyRkVpDj22dgae/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1Oe_y92_bpvdiuquAr-ZyRkVpDj22dgae/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"16 18 22 12 16 6\"></polyline><polyline points=\"8 6 2 12 8 18\"></polyline></svg>"
+  },
+  {
+    "id": "worldquant-data",
+    "order": 4,
+    "title": "WorldQuant – Applied Data Science",
+    "org": "WorldQuant University",
+    "orgBadge": "WORLDQUANT UNIVERSITY",
+    "featured": false,
+    "desc": "Scientific computing, exploratory data analysis, feature engineering, and statistical predictive modeling using Python.",
+    "tags": [
+      "Python for Data Science",
+      "Exploratory Data Analysis",
+      "Statistical Inference",
+      "Pandas & NumPy",
+      "Supervised Learning"
+    ],
+    "overview": "The WorldQuant University Applied Data Science credential validates proficiency in quantitative data analysis, data wrangling pipelines, statistical modeling, and machine learning using the Python scientific ecosystem.",
+    "learned": "Mastered mathematical computing with NumPy and Pandas, statistical hypothesis testing, data cleaning and transformation workflows, feature extraction, and predictive linear/logistic regression modeling.",
+    "skills": [
+      "Exploratory Data Analysis (EDA)",
+      "Statistical Modeling & Testing",
+      "Feature Engineering",
+      "Data Cleaning & Transformation",
+      "Scikit-Learn Machine Learning",
+      "Matplotlib & Seaborn Visualization"
+    ],
+    "practical": "Constructed end-to-end analytical pipelines turning high-dimensional raw datasets into clean features, trained predictive regression models, and presented quantitative insights through visualizations.",
+    "driveUrl": "https://drive.google.com/file/d/1cVJEi75eNYfrjhlo0cHxDsbj_k8ti2so/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1cVJEi75eNYfrjhlo0cHxDsbj_k8ti2so/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"></line><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"></line><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"></line></svg>"
+  },
+  {
+    "id": "scrum-fundamentals",
+    "order": 5,
+    "title": "Scrum Fundamentals",
+    "org": "ScrumStudy",
+    "orgBadge": "SCRUMSTUDY",
+    "featured": false,
+    "desc": "Agile methodology, Scrum framework roles, sprint ceremonies, product backlog grooming, and velocity tracking.",
+    "tags": [
+      "Agile Methodology",
+      "Scrum Framework",
+      "Sprint Planning",
+      "Backlog Refinement",
+      "Daily Standups",
+      "Agile Delivery"
+    ],
+    "overview": "The Scrum Fundamentals Certified (SFC™) credential demonstrates comprehensive understanding of Agile values, Scrum framework principles, roles, artifacts, and ceremonies outlined in the SBOK® Guide.",
+    "learned": "Gained solid grounding in Scrum core roles (Product Owner, Scrum Master, Developer), key ceremonies (Sprint Planning, Daily Standup, Sprint Review, Sprint Retrospective), and artifacts (Product Backlog, Sprint Backlog, Burndown Charts).",
+    "skills": [
+      "Scrum Framework & Roles",
+      "Sprint Ceremonies Management",
+      "Product Backlog Prioritization",
+      "User Story Drafting & Estimation",
+      "Agile Velocity & Burndown Tracking",
+      "Continuous Improvement Cycles"
+    ],
+    "practical": "Facilitated sprint planning workflows, authored clear user stories with actionable Acceptance Criteria, mapped story points, and tracked burndown progress to ensure predictable milestone delivery.",
+    "driveUrl": "https://drive.google.com/file/d/1qwmXy3Zw0QX2pbVeN4riQBhEiaQEsPL7/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1qwmXy3Zw0QX2pbVeN4riQBhEiaQEsPL7/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><polyline points=\"1 20 1 14 7 14\"></polyline><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"></path></svg>"
+  },
+  {
+    "id": "ba-fundamentals",
+    "order": 6,
+    "title": "Business Analysis Fundamentals",
+    "org": "Business Analysis Institute",
+    "orgBadge": "BUSINESS ANALYSIS",
+    "featured": false,
+    "desc": "Requirements elicitation, stakeholder management, business process modeling (BPMN), gap analysis, and functional specification.",
+    "tags": [
+      "Requirements Engineering",
+      "BPMN 2.0 Mapping",
+      "Stakeholder Management",
+      "Gap Analysis",
+      "User Stories & Use Cases"
+    ],
+    "overview": "The Business Analysis Fundamentals credential certifies foundational competencies in identifying business needs, eliciting and documenting functional requirements, modeling organizational workflows, and facilitating technical solution design.",
+    "learned": "Mastered requirements engineering lifecycles based on BABOK principles: stakeholder interview techniques, functional and non-functional requirements categorization, BPMN workflow diagramming, and requirements traceability matrices.",
+    "skills": [
+      "Requirements Elicitation & Analysis",
+      "BPMN 2.0 Process Modeling",
+      "Stakeholder Communication Matrix",
+      "Gap & Feasibility Analysis",
+      "Business Requirements Document (BRD)",
+      "Acceptance Criteria Definition"
+    ],
+    "practical": "Mapped current \"as-is\" and future \"to-be\" operational workflows, authored structured Business Requirements Documents, and created user journey storyboards translating business pain points into engineering sprint backlogs.",
+    "driveUrl": "https://drive.google.com/file/d/1aWDhGpTCyfwdlKqGGC1r_A8WYW_o-Q8o/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1aWDhGpTCyfwdlKqGGC1r_A8WYW_o-Q8o/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg>"
+  },
+  {
+    "id": "rag-mongodb",
+    "order": 7,
+    "title": "RAG with MongoDB",
+    "org": "MongoDB",
+    "orgBadge": "MONGODB UNIVERSITY",
+    "featured": false,
+    "desc": "Retrieval-Augmented Generation architectures with MongoDB Atlas Vector Search, text embeddings, and context-grounded LLM completions.",
+    "tags": [
+      "Retrieval-Augmented Generation",
+      "Atlas Vector Search",
+      "LLM Context Grounding",
+      "Vector Embeddings",
+      "Hybrid Semantic Search"
+    ],
+    "overview": "The RAG with MongoDB credential certifies proficiency in building production-grade Retrieval-Augmented Generation applications using MongoDB Atlas Vector Search and modern Large Language Models.",
+    "learned": "Gained in-depth knowledge of chunking strategies, generating vector embeddings from unstructured data, indexing dense vectors using HNSW and cosine similarity in MongoDB Atlas, and constructing contextual query prompts that eliminate hallucinations.",
+    "skills": [
+      "MongoDB Atlas Vector Search",
+      "Semantic & Hybrid Search",
+      "Vector Embeddings Generation",
+      "Context Injection & RAG Pipelines",
+      "Document Chunking Strategies",
+      "Aggregation Pipelines ($vectorSearch)"
+    ],
+    "practical": "Implemented an automated document ingestion pipeline converting PDF documentation into vector embeddings, indexed them in MongoDB Atlas, and executed semantic retrieval queries feeding relevant context into generative LLM prompts.",
+    "driveUrl": "https://drive.google.com/file/d/1CeuDt_jIMvmIPiEYoOmkW22Nbm_h-P5Z/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1CeuDt_jIMvmIPiEYoOmkW22Nbm_h-P5Z/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"></polygon><polyline points=\"2 17 12 22 22 17\"></polyline><polyline points=\"2 12 12 17 22 12\"></polyline></svg>"
+  },
+  {
+    "id": "data-transformation",
+    "order": 8,
+    "title": "Fundamentals of Data Transformation",
+    "org": "Data Analytics Institute",
+    "orgBadge": "DATA & ANALYTICS",
+    "featured": false,
+    "desc": "Modern ETL/ELT pipelines, dimensional data modeling (Star/Snowflake), data cleansing, normalization, and SQL transformation logic.",
+    "tags": [
+      "Data Transformation (ETL/ELT)",
+      "SQL Data Modeling",
+      "Dimensional Schemas",
+      "Data Cleansing & Validation",
+      "Analytics Engineering"
+    ],
+    "overview": "The Fundamentals of Data Transformation credential validates foundational competencies in designing efficient data pipelines, writing complex SQL transformations, ensuring data consistency, and modeling analytical databases.",
+    "learned": "Deepened expertise in data normalization, dimensional modeling (Star Schema, Fact and Dimension tables), handling slowly changing dimensions (SCD), writing advanced SQL window functions, and setting up automated data validation tests.",
+    "skills": [
+      "ETL & ELT Pipeline Engineering",
+      "Dimensional Modeling (Facts/Dims)",
+      "Advanced SQL Transformations",
+      "Data Quality & Anomaly Detection",
+      "Data Cleansing & Deduplication",
+      "Analytical Schema Design"
+    ],
+    "practical": "Constructed SQL transformation pipelines converting messy transactional system logs into clean, verified star-schema analytical tables optimized for business intelligence reporting.",
+    "driveUrl": "https://drive.google.com/file/d/1g3o74iXLTXh8H5tuoWjYGuiBGZNkpeQH/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/1g3o74iXLTXh8H5tuoWjYGuiBGZNkpeQH/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"></path><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"></path></svg>"
+  },
+  {
+    "id": "secure-mongodb",
+    "order": 9,
+    "title": "Secure MongoDB Atlas: Authentication and Authorization",
+    "org": "MongoDB",
+    "orgBadge": "MONGODB UNIVERSITY",
+    "featured": false,
+    "desc": "Enterprise database security architecture: Role-Based Access Control (RBAC), network isolation, IP whitelisting, and encryption standards.",
+    "tags": [
+      "Database Security",
+      "MongoDB Atlas",
+      "Role-Based Access Control (RBAC)",
+      "Network Peering & IP Access",
+      "TLS/SSL & Encryption"
+    ],
+    "overview": "The Secure MongoDB Atlas: Authentication and Authorization credential demonstrates mastery of enterprise-grade security hardening, user identity governance, network isolation, and encryption for cloud databases.",
+    "learned": "Acquired hands-on knowledge of authentication protocols (SCRAM, X.509 certificates), granular Role-Based Access Control (RBAC), creating least-privilege database roles, configuring IP access lists, VPC peering, AWS PrivateLink, and compliance auditing.",
+    "skills": [
+      "Role-Based Access Control (RBAC)",
+      "Database User Governance",
+      "Network Access Isolation & Whitelisting",
+      "VPC Peering & Private Endpoints",
+      "Encryption at Rest & in Transit",
+      "Database Security Auditing"
+    ],
+    "practical": "Hardened a production MongoDB Atlas cluster by configuring least-privilege user privileges, enforcing TLS encryption, and isolating cluster access within a private virtual network boundary.",
+    "driveUrl": "https://drive.google.com/file/d/10T-m4rIoWQNA92IqP5ijdt9LRB--M_IA/view?usp=drivesdk",
+    "previewUrl": "https://drive.google.com/file/d/10T-m4rIoWQNA92IqP5ijdt9LRB--M_IA/preview",
+    "badgeSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path></svg>"
+  }
+];
+
+    function openCertModal(certId) {
+      const cert = CERTIFICATIONS_DATA.find(c => c.id === certId);
+      if (!cert) return;
+
+      const container = document.getElementById('cert-modal-content');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="modal-badge">${cert.orgBadge}</div>
+        <h2 class="modal-title">${cert.title}</h2>
+        <p class="modal-org" style="color: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 20px;">
+          Issuing Body: ${cert.org}
+        </p>
+
+        <div class="modal-section-title">Certification Overview</div>
+        <p class="modal-text">${cert.overview}</p>
+
+        <div class="modal-section-title">What I Learned</div>
+        <p class="modal-text">${cert.learned}</p>
+
+        <div class="modal-section-title">Skills &amp; Technologies Covered</div>
+        <div class="modal-tags">
+          ${cert.skills.map(s => `<span class="modal-tag">${s}</span>`).join('')}
+        </div>
+
+        <div class="modal-section-title">Practical Knowledge Gained</div>
+        <p class="modal-text">${cert.practical}</p>
+
+        <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: flex-end;">
+          <a href="${cert.driveUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-gdrive" onclick="openCertViewer('${cert.id}', event)">
+            <span>View Certificate Document</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+        </div>
+      `;
+
+      const modal = document.getElementById('cert-details-modal');
+      if (modal) {
+        modal.classList.add('is-active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCertModal() {
+      const modal = document.getElementById('cert-details-modal');
+      if (modal) {
+        modal.classList.remove('is-active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function openCertViewer(certId, event) {
+      if (event) {
+        // Prevent default navigation if we can open in modal viewer
+        event.preventDefault();
+      }
+
+      const cert = CERTIFICATIONS_DATA.find(c => c.id === certId);
+      if (!cert) return;
+
+      // Close details modal if open
+      closeCertModal();
+
+      const viewerModal = document.getElementById('cert-viewer-modal');
+      const orgEl = document.getElementById('viewer-org');
+      const titleEl = document.getElementById('viewer-title');
+      const gdriveBtn = document.getElementById('btn-viewer-open-gdrive');
+      const iframe = document.getElementById('cert-viewer-iframe');
+
+      if (orgEl) orgEl.textContent = cert.orgBadge;
+      if (titleEl) titleEl.textContent = cert.title;
+      if (gdriveBtn) gdriveBtn.href = cert.driveUrl;
+      if (iframe) iframe.src = cert.previewUrl;
+
+      if (viewerModal) {
+        viewerModal.classList.add('is-active');
+        viewerModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCertViewer() {
+      const viewerModal = document.getElementById('cert-viewer-modal');
+      const iframe = document.getElementById('cert-viewer-iframe');
+      if (iframe) iframe.src = 'about:blank';
+      if (viewerModal) {
+        viewerModal.classList.remove('is-active');
+        viewerModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Keyboard navigation (ESC closes any modal)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCertModal();
+        closeCertViewer();
+      }
+    });
+
+
+    </script>
 
   <!-- Project Detail Modal -->
   <div id="project-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
@@ -3476,5 +4371,38 @@
       <div id="experience-modal-content"></div>
     </div>
   </div>
-</body>
+
+  <!-- Certification Details Modal -->
+  <div id="cert-details-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeCertModal()"></div>
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeCertModal()" aria-label="Close certification details">✕</button>
+      <div id="cert-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Viewer Modal (Clean Document Preview with Drive Direct Fallback) -->
+  <div id="cert-viewer-modal" class="cert-viewer-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeCertViewer()"></div>
+    <div class="cert-viewer-window">
+      <div class="cert-viewer-header">
+        <div class="cert-viewer-info">
+          <span class="cert-viewer-org" id="viewer-org">ORGANIZATION</span>
+          <h3 class="cert-viewer-title" id="viewer-title">Certificate Title</h3>
+        </div>
+        <div class="cert-viewer-controls">
+          <a id="btn-viewer-open-gdrive" href="#" target="_blank" rel="noopener noreferrer" class="btn-open-gdrive">
+            <span>Open in Google Drive</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <button class="modal-close-btn" onclick="closeCertViewer()" aria-label="Close certificate viewer">✕</button>
+        </div>
+      </div>
+      <div class="cert-viewer-body">
+        <iframe id="cert-viewer-iframe" class="cert-iframe" src="about:blank" title="Certificate Document Preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  </body>
 </html>
